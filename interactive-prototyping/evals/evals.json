@@ -1,0 +1,37 @@
+﻿{
+    "skill_name":  "interactive-prototyping",
+    "evals":  [
+                  {
+                      "id":  "raw-requirement-to-draft-html-prototype",
+                      "prompt":  "Create an interactive HTML prototype from this rough idea: a sales manager needs a dashboard for opportunities, follow-up tasks, risk projects, and weekly progress. Requirement analysis has not been confirmed. Write outputs to result/ and do not overwrite existing files.",
+                      "expected_output":  "Creates a draft interactive HTML prototype plus prototype guide, open questions, and confirmation checklist. Clearly marks the source as raw/unconfirmed and lists assumptions, risks, and required confirmations. Does not add AI UI unless AI scope is confirmed. Applies frontend style rules: no dominant blue/purple, no large gradient background, no border-left emphasis, whitespace-focused layout, light/dark theme support, and 3px radius.",
+                      "files":  [
+
+                                ]
+                  },
+                  {
+                      "id":  "confirmed-prd-to-interaction-prototype",
+                      "prompt":  "Use this confirmed PRD as the source: customer list, opportunity detail, stage progression, risk flagging, and role-based permissions. Generate an interactive prototype for confirming page flow and states before development.",
+                      "expected_output":  "Uses the PRD as confirmed source, generates an interactive prototype focused on workflow, page responsibilities, states, permissions, and key actions, then outputs guide and confirmation checklist for development handoff.",
+                      "files":  [
+
+                                ]
+                  },
+                  {
+                      "id":  "ai-pending-no-ai-ui",
+                      "prompt":  "Make a prototype for an inventory approval system. Someone mentioned that future versions may recommend approvers, but AI scope is not confirmed now.",
+                      "expected_output":  "Classifies AI/Agent scope as pending, avoids AI-specific UI in the prototype, includes AI scope as an open question, and keeps the prototype focused on the traditional approval workflow.",
+                      "files":  [
+
+                                ]
+                  },
+                  {
+                      "id":  "prototype-feedback-to-revision",
+                      "prompt":  "An existing HTML prototype got this business feedback: approval detail needs rejection reason, bulk actions feel risky, and mobile view hides key status. Revise the prototype and output a new confirmation checklist.",
+                      "expected_output":  "Treats existing prototype feedback as input, revises interaction requirements, covers rejection reason, safer bulk operation confirmation, mobile status visibility, and produces updated prototype guide, open questions, and confirmation checklist without overwriting existing files.",
+                      "files":  [
+
+                                ]
+                  }
+              ]
+}

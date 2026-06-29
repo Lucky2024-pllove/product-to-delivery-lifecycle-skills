@@ -16,7 +16,7 @@
   <img src="https://img.shields.io/badge/version-1.0.0-blue" alt="version">
   <img src="https://img.shields.io/badge/Skill-pure%20SKILL.md-blueviolet" alt="SKILL">
   <img src="https://img.shields.io/badge/agent--agnostic-SKILL.md%20ready-brightgreen" alt="agent agnostic">
-  <a href="https://github.com/Lucky2024-pllove/req-to-prd-to-dev-eng-all-skills"><img src="https://img.shields.io/badge/GitHub-monorepo-181717?logo=github" alt="GitHub repository"></a>
+  <a href="https://github.com/Lucky2024-pllove/product-to-delivery-lifecycle-skills"><img src="https://img.shields.io/badge/GitHub-monorepo-181717?logo=github" alt="GitHub repository"></a>
 </p>
 
 ⬇️ [中文](./README.md) · `skill` · `prd` · `agent-agnostic`
@@ -48,7 +48,7 @@
 
 Early-stage product work often starts with **user requirements**. Teams need a **requirement analysis document** to decide the real problem, feasible solution, and functional atoms, then a **complete, testable PRD** for design, engineering, QA, and stakeholders—and as input to downstream `prd-to-dev-spec`.
 
-**requirements-to-prd** encodes dual-document output, project-name file naming, functional atomization, EARS / GWT, scope, and checklists in `SKILL.md`. Default deliverable: **Markdown** (in chat or local files).
+**requirements-to-prd** encodes complete stage-package output, project-name file naming, functional atomization, EARS / GWT, scope, and checklists in `SKILL.md`. Default deliverable: **Markdown** (in chat or local files).
 
 ---
 

@@ -2,7 +2,7 @@
 
 本目录仅用于维护者回归验证，不作为日常生成上下文。正常使用 [../SKILL.md](../SKILL.md) 时，不应读取本目录，除非用户明确要求检查 demo 或做回归。
 
-固定输入用于验证技能是否能输出三份协调文档：**开发说明**、**测试用例**、**开发任务确认单**。
+固定输入用于验证技能是否能输出完整开发阶段包：**开发说明**、**测试用例**、**开发任务确认单**。
 
 ## 文件
 
@@ -28,10 +28,15 @@
 - [ ] 开发说明含菜单/控件、API、数据逻辑、关键伪代码（或说明省略原因）  
 - [ ] 确认单标明是否 AI 编码及 engineering-delivery 四件套/AIC  
 
-**与金样比较**：不必逐字相同，但三文档的 FR/AC/TC 追溯关系应一致。追溯矩阵可对照 [requirements-to-prd/demo/expected-traceability.md](../../requirements-to-prd/demo/expected-traceability.md)。
+**与金样比较**：不必逐字相同，但完整开发阶段包的 FR/AC/TC 追溯关系应一致。追溯矩阵可对照 [requirements-to-prd/demo/expected-traceability.md](../../requirements-to-prd/demo/expected-traceability.md)。
 
 ## 与仓库关系
 
 - 本技能根目录为 `prd-to-dev-spec/`。
 - 上游：`requirements-to-prd`；下游：`engineering-delivery`。
 - 密钥与内网标识勿入公开库：见 [../README.md](../README.md) 与 [../SECURITY.md](../SECURITY.md)。
+
+
+## Production package regression
+
+- [ ] Demo or test run verifies the stage package includes the natural-language guide, open-question list, and confirmation checklist required by `references/production-pipeline-rules.md`.

@@ -1,9 +1,7 @@
----
+﻿---
 name: prd-to-dev-spec
 description: >-
-  Convert a reviewed or baselined PRD plus optional requirement analysis into development-ready
-  documents: a development specification, detailed test cases, and a development task confirmation
-  checklist. Use when a PRD must be translated into implementable technical modules, menu/function
+  Convert a reviewed or baselined PRD plus optional requirement analysis into a complete development-ready package: development specification, natural-language development guide, development task list, detailed test cases, open questions, and development task confirmation checklist. Use when a PRD must be translated into implementable technical modules, menu/function
   details, button behavior, business logic, data logic, API/interface design, data models,
   low-fidelity prototype sketches, key-function pseudocode, architecture/flow/sequence/state/ER
   diagrams, AI/Agent implementation design, prompt package examples, test case derivation, and
@@ -14,21 +12,35 @@ description: >-
 
 # PRD To Dev Spec
 
-Turn a reviewed PRD into developer-facing execution documents. Produce **three coordinated drafts** by default:
+# Production Addendum
 
-1. **Development Specification**: technical modules, menus/functions, UI controls, button behavior, business logic, data logic, APIs, data model, diagrams, risks, and implementation notes.
-2. **Test Case Document**: detailed test cases derived from PRD acceptance criteria and development logic.
-3. **Development Task Confirmation Checklist**: pre-development confirmation sheet for product, engineering, QA, and stakeholders.
+Before converting PRD to development artifacts, read and follow [references/production-pipeline-rules.md](references/production-pipeline-rules.md). These production rules override older default behavior when they conflict.
 
-Use project-name file names:
+Key production requirements:
+
+1. Prefer confirmed PRD + confirmed prototype + confirmed requirement analysis as input.
+2. If the user shortcuts from draft PRD, prototype, or raw requirement, mark output as a draft and list missing confirmations.
+3. Produce both developer-facing technical artifacts and a natural-language development guide.
+4. Generate a development task list and test cases as first-class outputs, not only an appendix.
+5. Carry forward open questions with owner, impact, and blocker status.
+6. Expand AI/Agent implementation only when upstream classification is AI-enhanced or AI-core, or the PRD explicitly includes AI/Agent capability.
+7. If AI classification is pending, block AI-specific implementation tasks until confirmation.
+8. Use the user-specified output folder or `Dev-Spec/`; never overwrite existing files.
+
+Turn a reviewed PRD into a **complete development handoff package**. Produce these coordinated drafts by default:
 
 ```text
-{project-name}-开发说明文档.md
-{project-name}-测试用例.md
-{project-name}-开发任务确认单.md
+04-development-spec.md
+04-development-guide.md
+04-development-task-list.md
+04-test-cases.md
+04-open-questions.md
+04-development-confirmation.md
 ```
 
-If the PRD is not baselined, still draft the documents when asked, but mark them as **基于未基线PRD的草案** and list risks.
+The development specification, test cases, task list, open questions, and confirmation checklist are first-class outputs, not appendices. The natural-language development guide explains the implementation scope and review path for non-technical stakeholders. If database changes are involved, also produce a draft `04-db-scripts/` package for DBA/data engineer review. Project-name legacy file names may be used only when the user requests them.
+
+If the PRD is not baselined, still draft the documents when asked, but mark them as **development draft based on unbaselined PRD** and list risks.
 
 ## Operating Rules
 
@@ -81,13 +93,13 @@ Match the user's requested output language. If the user writes in Chinese or doe
 Common Chinese requests that should trigger this skill include:
 
 - 开发说明文档
-- 技术方案 / 技术模块拆解
-- 开发任务清单 / 开发确认单
+- 把 PRD 转成开发说明
+- 开发任务清单 / 开发确认清单
 - 测试用例
-- PRD转开发
-- 菜单/功能说明
+- PRD 研发交接
+- 功能详细设计
 - 按钮细节 / 业务逻辑 / 数据逻辑
-- 原型草图
+- 关键函数伪代码
 
 ## Workflow
 
@@ -162,7 +174,17 @@ FR + AC + business rules + data logic + permission + exception + NFR
 
 Cover: main path, boundary, validation, permissions, state transitions, data consistency, integration failure, UI button behavior, AI low-confidence/fallback when applicable, and regression.
 
-### 5. Generate Development Task Confirmation Checklist
+### 5. Generate Development Guide And Task List
+
+Create `04-development-guide.md` for non-technical stakeholders. Explain the source baseline, implementation scope, excluded scope, major modules, risky decisions, human review gates, AI/Agent boundaries, database/script review needs, and what must be confirmed before engineering starts.
+
+Create `04-development-task-list.md` as a first-class task list. Each task must include owner or suggested role, priority, dependencies, estimate or sizing signal, linked FR/AC/TC, and completion standard. If an item is blocked by an open question, link the relevant `OQ-{nn}`.
+
+### 6. Generate Open Questions
+
+Create `04-open-questions.md` carrying forward upstream OQ items and adding development-specific questions. Each item must include owner, impact, blocker status, affected module/API/data/test area, and recommended next action.
+
+### 7. Generate Development Task Confirmation Checklist
 
 The checklist is the final handoff gate before coding. It should include:
 
@@ -180,73 +202,51 @@ The checklist is the final handoff gate before coding. It should include:
 ```markdown
 # {项目名} 开发说明文档
 
-> **文档状态**：草案
-> **版本**：v0.1  **日期**：YYYY-MM-DD  **作者**：Agent+用户
-> **依据PRD**：{项目名}-产品需求文档-PRD.md（版本/状态：...）
+> **文档状态**：草案  **版本**：v0.1  **日期**：YYYY-MM-DD  **作者**：Agent+用户
+> **依据 PRD**：{项目名}-产品需求文档PRD.md（版本/状态：...）
 > **关联需求分析**：{项目名}-需求分析文档.md
 
-## 1. 来源、范围与基线
-
-## 2. 技术方案总览
-
-### 2.1 架构/模块图
-
+## 1. 输入基线与范围说明
+## 2. 模块/功能总览
+### 2.1 范围内/范围外
 ### 2.2 模块清单
-| 模块 | 职责 | 关联菜单/功能 | 关联FR/AC | 备注 |
+| 模块 | 职责 | 关联页面/功能 | 关联 FR/AC | 备注 |
 |------|------|--------------|-----------|------|
 
-## 3. 菜单/功能清单
-| 菜单/功能名 | 类型 | 入口 | 角色权限 | 关联模块 | 关联FR/AC |
-|-------------|------|------|----------|----------|-----------|
+## 3. 菜单/功能列表
+| 菜单/功能 | 描述 | 入口 | 角色权限 | 关联模块 | 关联 FR/AC |
+|-----------|------|------|----------|----------|-----------|
 
 ## 4. 详细功能说明
-
 ### 4.x {菜单/功能名}
-
 | 项 | 内容 |
 |----|------|
 | 功能目标 | ... |
-| 入口/路由 | ... |
+| 入口/触发方式 | ... |
 | 角色权限 | ... |
-| 关联PRD | FR-... / AC-... |
+| 关联 PRD | FR-... / AC-... |
 
-#### 4.x.1 草图/原型
-
+#### 4.x.1 页面/原型草图
 #### 4.x.2 页面元素与按钮
 | 元素/按钮 | 类型 | 默认状态 | 启用/禁用条件 | 点击/变更行为 | 校验/提示 |
 |-----------|------|----------|----------------|----------------|-----------|
 
 #### 4.x.3 业务逻辑
-
 #### 4.x.4 数据逻辑
-| 字段/对象 | 来源 | 读/写 | 校验 | 默认值/派生 | 备注 |
-|-----------|------|-------|------|-------------|------|
+| 字段/对象 | 输入来源 | 读/写 | 校验 | 默认/派生规则 | 备注 |
+|-----------|----------|-------|------|----------------|------|
 
 #### 4.x.5 异常与边界
+#### 4.x.6 关键函数伪代码（按需）
 
-#### 4.x.6 关键逻辑伪代码（按触发条件）
-
-```text
-function {function_name}(input):
-  validate input
-  check permission
-  load required data
-  apply business rules
-  persist changes or return result
-  handle exceptions and audit log
-```
-
-## 5. 接口/API/事件设计
-
+## 5. 接口 API/集成设计
 ## 6. 数据模型与数据流
-
 ## 7. 数据库变更与脚本规范（如适用）
-
 > 以下 SQL / migration 脚本均为草案，尚未执行。需由 DBA / 数据工程师在目标环境审核、备份、评估影响后执行。AI Agent 不得直接执行目标数据库变更。
 
-### 7.1 数据库影响范围
-| 对象类型 | 对象名 | 变更类型 | 影响说明 | 关联FR/AC |
-|----------|--------|----------|----------|-----------|
+### 7.1 数据库变更影响
+| 对象类型 | 对象名 | 变更类型 | 用途 | 关联 FR/AC |
+|----------|--------|----------|------|-----------|
 | Database/Table/Column/Index/Data | ... | create/alter/seed/update/migrate | ... | ... |
 
 ### 7.2 脚本清单（按类型/按表拆分）
@@ -255,89 +255,22 @@ function {function_name}(input):
 | 001_create_database_{database}.sql | database-create | {database} | 创建数据库/Schema | Draft, Not Executed | DBA/数据工程师 |
 | 010_create_table_{table}.sql | table-create | {table} | 创建表 | Draft, Not Executed | DBA/数据工程师 |
 | 020_alter_table_{table}.sql | table-alter | {table} | 字段/约束变更 | Draft, Not Executed | DBA/数据工程师 |
-| 030_seed_data_{table}.sql | data-seed | {table} | 初始/字典数据 | Draft, Not Executed | DBA/数据工程师 |
+| 030_seed_data_{table}.sql | data-seed | {table} | 初始化参考数据 | Draft, Not Executed | DBA/数据工程师 |
 | 040_update_data_{table}.sql | data-update | {table} | 数据修正 | Draft, Not Executed | DBA/数据工程师 |
 | 050_migrate_data_{table}.sql | data-migration | {table} | 数据迁移/回填 | Draft, Not Executed | DBA/数据工程师 |
-| 090_rollback_{table_or_change}.sql | rollback | {table/change} | 回滚/补偿 | Draft, Not Executed | DBA/数据工程师 |
+| 090_rollback_{table_or_change}.sql | rollback | {table/change} | 回滚方案 | Draft, Not Executed | DBA/数据工程师 |
 | 100_verify_{table_or_change}.sql | verification | {table/change} | 校验 | Draft, Not Executed | DBA/数据工程师 |
 
 ### 7.3 执行顺序与依赖
-
 ### 7.4 回滚与校验策略
-
 ## 8. 权限、审计与日志
-
-## 9. 关键功能伪代码汇总（按需）
-
-| 功能 | 触发原因 | 伪代码位置 | 关联FR/AC |
+## 9. 关键逻辑伪代码汇总（按需）
+| 功能 | 触发条件 | 伪代码位置 | 关联 FR/AC |
 |------|----------|------------|-----------|
 
-## 10. 非功能与运维实现说明
-
-## 11. Agent工作设计与AI能力实现说明（如适用）
-
-### 11.1 Agent工作流与编排
-
-```mermaid
-flowchart TD
-  A[触发事件/用户请求] --> B[Agent接收任务]
-  B --> C[读取上下文/调用工具]
-  C --> D[模型推理/规则处理]
-  D --> E{是否需要人工确认}
-  E -->|是| F[人工确认/修正]
-  E -->|否| G[输出结果]
-```
-
-### 11.2 Agent职责说明
-| Agent/能力 | 职责 | 输入 | 处理 | 输出 | 工具/数据权限 | 失败兜底 |
-|------------|------|------|------|------|---------------|----------|
-
-### 11.3 关键时序流程
-（多 Agent / 模型 / 工具 / 外部系统 / 人审协作时，用 Mermaid `sequenceDiagram`。）
-
-### 11.4 AI/Agent功能点实现清单
-| 功能点 | 类型 | 关联FR/AC | 触发 | 输入 | 处理 | 输出 | 质量指标 | 兜底 |
-|--------|------|-----------|------|------|------|------|----------|------|
-
-### 11.5 Agent编排伪代码（按需）
-
-```text
-function run_agent_workflow(input, actor):
-  validate input and permissions
-  collect context and tool data
-  build prompt or model request
-  call model/tool with timeout and retry policy
-  validate structured output
-  if confidence below threshold:
-    route to human confirmation
-  persist result, versions, and audit log
-  return final response
-```
-
-### 11.6 AI能力卡
-
-### 11.7 Prompt包草案
-
-#### 11.7.1 System Prompt 示例
-
-#### 11.7.2 User Prompt 模板
-
-#### 11.7.3 输入变量
-
-#### 11.7.4 输出结构 / JSON Schema
-
-#### 11.7.5 Few-shot 示例（如适用）
-
-#### 11.7.6 禁止事项与安全边界
-
-#### 11.7.7 低置信度与失败兜底
-
-#### 11.7.8 Prompt测试样例与验收指标
-
-#### 11.7.9 Prompt版本与变更记录
-
-## 12. 部署、配置、迁移与灰度
-
+## 10. 非功能实现说明
+## 11. Agent 工作设计与 AI 能力实现说明（如适用）
+## 12. 部署、迁移、配置与发布说明
 ## 13. 需求追溯矩阵
 | FA | FR | AC | 模块/功能 | API/数据 | 测试用例 |
 |----|----|----|-----------|----------|----------|
@@ -350,40 +283,38 @@ function run_agent_workflow(input, actor):
 ```markdown
 # {项目名} 测试用例
 
-> **依据PRD**：{项目名}-产品需求文档-PRD.md
+> **依据 PRD**：{项目名}-产品需求文档PRD.md
 > **依据开发说明**：{项目名}-开发说明文档.md
 
-| TC | 关联FR/AC | 模块/功能 | 优先级 | 类型 | 前置条件 | 测试数据 | 步骤 | 预期结果 |
-|----|-----------|-----------|--------|------|----------|----------|------|----------|
+| TC | 关联 FR/AC | 模块/功能 | 优先级 | 描述 | 前置条件 | 测试步骤 | 预期结果 | 实际结果 |
+|----|-----------|-----------|--------|------|----------|----------|----------|----------|
 ```
 
 ## Task Confirmation Template
 
 ```markdown
-# {项目名} 开发任务确认单
+# {项目名} 开发任务确认清单
 
 > **确认状态**：待确认 | 已确认 | 有阻塞
-> **依据PRD**：...
+> **依据 PRD**：...
 > **依据开发说明**：...
 > **依据测试用例**：...
 
-## 1. 开发前确认清单
+## 1. 开发基线确认
 | 检查项 | 状态 | 负责人 | 备注 |
 |--------|------|--------|------|
 | PRD 已基线 | 是/否 | 产品 | ... |
-| 开发说明覆盖全部 FR/AC | 是/否 | 技术 | ... |
-| 测试用例覆盖全部 AC | 是/否 | 测试 | ... |
+| 开发说明覆盖 FR/AC | 是/否 | 技术负责人 | ... |
+| 测试用例覆盖 AC | 是/否 | 测试 | ... |
 | UI/原型已确认 | 是/否/不适用 | 产品/设计 | ... |
-| 数据/API/权限已确认 | 是/否 | 技术 | ... |
 | 数据库脚本草案已生成且标记未执行 | 是/否/不适用 | DBA/数据工程师 | ... |
-| 未决问题已关闭或有负责人 | 是/否 | 项目负责人 | ... |
 | 开放问题使用 OQ-{nn} 且含 Owner | 是/否 | 产品 | ... |
 | 是否由 AI 编码 Agent 实现 | 是/否/部分 | 技术负责人 | 若是，须触发 engineering-delivery 四件套 |
 | 下游须产出 AI-Agent 任务卡 | 是/否/不适用 | 技术负责人 | 与 todolist AIC 链接 |
 
 ## 2. 开发任务清单
-| 任务ID | 任务 | 模块/功能 | 关联FR/AC | 优先级 | 依赖 | 负责人 | 预估 | 完成标准 |
-|--------|------|-----------|-----------|--------|------|--------|------|----------|
+| 任务ID | 任务 | 模块/功能 | 关联 FR/AC | 优先级 | 估时 | 依赖 | Owner | 完成标准 |
+|--------|------|-----------|-----------|--------|------|------|--------|----------|
 ```
 
 ## Self-Check
@@ -399,8 +330,15 @@ function run_agent_workflow(input, actor):
 - [ ] AI applications include a Prompt Package draft with system prompt, user prompt template, input variables, output schema, safety boundaries, fallback, evaluation samples, and versioning.
 - [ ] AI applications include Agent workflow, Agent responsibility table, key sequence flow, function list, orchestration pseudocode when needed, permissions, fallback, and monitoring.
 - [ ] Test cases trace to FR/AC and cover permissions, boundaries, exceptions, and data consistency.
+- [ ] `04-development-guide.md`, `04-development-task-list.md`, `04-open-questions.md`, and `04-development-confirmation.md` are present or explicitly scoped out by the user.
 - [ ] The task confirmation checklist clearly states blockers, owners, dependencies, and completion standards.
 - [ ] AC IDs match upstream PRD (`AC-01` style); TC IDs trace to FR/AC in tables.
 - [ ] Dev spec includes API paths, data fields, and pseudocode for key/high-risk functions (or states why omitted).
 - [ ] Task confirmation states AI-coding handoff to `engineering-delivery` (quad + AIC) when applicable.
 - [ ] Open questions use `OQ-{nn}` with owner/impact, aligned with PRD/analysis.
+
+
+
+
+
+

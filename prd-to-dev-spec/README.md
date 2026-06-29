@@ -67,7 +67,7 @@ PRD 通过后，研发与测试仍需要<strong>可实现的模块/菜单/接口
 
 ```
 以下是一份已评审（或草稿）PRD，可选附带需求分析（粘贴如下）。
-请按 prd-to-dev-spec 的 SKILL.md 输出三份协调一致的 Markdown，文件名采用 SKILL 中的约定：
+请按 prd-to-dev-spec 的 SKILL.md 输出完整开发阶段包 Markdown，文件名采用 SKILL 中的编号管线约定：
 {project-name}-开发说明文档.md、{project-name}-测试用例.md、{project-name}-开发任务确认单.md。
 若 PRD 未基线，请在文首与风险节标注「基于未基线 PRD 的草案」并列出须产品/架构确认的问题。
 开放问题请用 OQ-{nn} 登记 Owner。若将由编码 Agent 实现，请在确认单中勾选，以便下游 engineering-delivery 产出 AI-Agent 任务卡。
@@ -105,7 +105,7 @@ flowchart LR
 
 ## 使用方式
 
-### 1. 标准：三文档一次到位
+### 1. 标准：完整开发阶段包一次到位
 
 粘贴 PRD 全文（与项目名/版本说明）。要求严格遵循 `SKILL.md` 的章节与追溯表；测试用例须从 AC 与开发逻辑推导，而非复述口语需求。
 

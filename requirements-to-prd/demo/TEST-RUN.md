@@ -26,8 +26,13 @@
 
 | 项 | 内容 |
 |----|------|
-| **目的** | 验证新版 `requirements-to-prd` 能否从同一原始需求输出「需求分析文档 + PRD」两份文档，并保持功能原子、FR、AC 的追溯关系。 |
+| **目的** | 验证新版 `requirements-to-prd` 能否从同一原始需求输出「需求分析文档 + PRD」完整阶段包，并保持功能原子、FR、AC 的追溯关系。 |
 | **输入** | [input-requirement.md](input-requirement.md)（固定用户原文字面） |
 | **产出** | [expected-requirement-analysis.md](expected-requirement-analysis.md) + [expected-prd.md](expected-prd.md) |
 | **CHECKLIST 结果** | 新版金样覆盖需求来源、问题定义、功能原子化、方案可行性、AI/传统适配判断；PRD 金样保留 EARS、GWT、MoSCoW、Mermaid、Out of Scope。 |
 | **待人工复核** | `expected-prd.md` 仍是历史完整金样，后续可按新版 PRD 表格化模板进一步压缩。 |
+
+
+## Production package regression
+
+- [ ] Regression checks include `01/03-*-guide.md`, `*-open-questions.md`, `*-confirmation.md`, and traceability where required.

@@ -1,4 +1,4 @@
----
+﻿---
 name: engineering-delivery
 description: >-
   Turn confirmed PRD, development specification, test cases, and task confirmation materials into
@@ -16,6 +16,21 @@ description: >-
 
 # Engineering Delivery
 
+# Production Addendum
+
+Before creating engineering delivery artifacts, read and follow [references/production-pipeline-rules.md](references/production-pipeline-rules.md). These production rules override older default behavior when they conflict.
+
+Key production requirements:
+
+1. Prefer confirmed PRD, confirmed dev spec, confirmed task list, and confirmed test cases as input.
+2. If upstream artifacts are not confirmed, mark outputs as execution drafts and list blockers.
+3. Produce both engineering execution artifacts and a natural-language delivery guide.
+4. AI coding task cards are only required when implementation will use AI coding agents or the user asks for them.
+5. Product AI/Agent capability and AI coding execution are different; do not confuse them.
+6. Do not create product AI implementation tasks unless product classification is AI-enhanced or AI-core.
+7. Every implementation task must trace to FR/AC/TC or an engineering prerequisite.
+8. Use the user-specified output folder or `Engineering-Delivery/`; never overwrite existing files.
+
 Use this skill after product and technical documents are approved:
 
 ```text
@@ -28,10 +43,11 @@ Requirement analysis + PRD
 Default deliverables:
 
 ```text
-{project-name}-开发分工计划.md
-{project-name}-todolist.md
-{project-name}-工程交付检查清单.md
-{project-name}-AI-Agent任务卡.md
+05-engineering-assignment-plan.md
+05-engineering-delivery-guide.md
+05-todolist.md
+05-delivery-checklist.md
+05-open-questions.md
 ```
 
 If database changes are involved, also generate a reviewed script package draft. Split scripts by change type and by database/table/object; do not merge unrelated database, table, data update, rollback, or verification work into one large SQL file.
@@ -53,8 +69,8 @@ If database changes are involved, also generate a reviewed script package draft.
 
 | Scenario | Required Markdown outputs | Notes |
 |----------|---------------------------|-------|
-| **Human-led scheduling** (default) | Assignment plan + todolist + delivery checklist | RACI, milestones, DoD; no AI task cards required |
-| **AI coding / vibe coding / handoff to coding agents** | Above **plus** `{project-name}-AI-Agent任务卡.md` | Every **implementation** todolist item must link `AIC-xxx`; agents execute **one card at a time** |
+| **Human-led scheduling** (default) | `05-engineering-assignment-plan.md` + `05-engineering-delivery-guide.md` + `05-todolist.md` + `05-delivery-checklist.md` + `05-open-questions.md` | RACI, milestones, DoD, open blockers; no AI task cards required |
+| **AI coding / vibe coding / handoff to coding agents** | Above **plus** `05-ai-coding-task-cards.md` | Every **implementation** todolist item must link `AIC-xxx`; agents execute **one card at a time** |
 | **Database change** | Above + `{project-name}-db-scripts/` draft package | Scripts are DRAFT / NOT EXECUTED; human DBA/data engineer executes |
 
 If the user does not specify, ask whether coding agents will implement tasks. When yes (or when the user says AI programming / vibe coding), always include AI Agent task cards even if other outputs stay lightweight.
@@ -106,16 +122,15 @@ Match the user's requested output language. If the user writes in Chinese or doe
 
 Common Chinese requests that should trigger this skill include:
 
-- 团队分工
-- 开发规范 / 工程规范
-- 研发协作
-- AI编程 / vibe coding
-- AI任务卡 / Agent执行任务
+- 工程交付计划
+- 开发分工 / 团队协作
 - todolist / DoD / ADR
-- CI门禁 / 代码评审
+- AI 编程 / vibe coding
+- AI 任务卡 / Agent 执行任务
+- CI 门禁 / 质量门禁
 - 发布回滚
-- 数据库变更 / SQL脚本 / 迁移脚本
-- Prompt包评审 / 伪代码评审
+- 数据库变更 / SQL 脚本 / 迁移脚本
+- Prompt 评审 / 伪代码评审
 
 ## Workflow
 
@@ -165,7 +180,11 @@ Produce:
 8. Communication cadence and escalation rule
 9. AI coding agent execution boundaries when applicable
 
-### 4. Todolist
+### 4. Engineering Delivery Guide
+
+Create `05-engineering-delivery-guide.md` for non-technical and cross-functional stakeholders. Explain the release approach, milestones, ownership model, quality gates, AI coding boundaries if any, database/script review process, rollout/rollback expectations, and how to use the todolist and checklist.
+
+### 5. Todolist
 
 Write a `todolist.md` style plan:
 
@@ -176,7 +195,11 @@ Write a `todolist.md` style plan:
 - Add a revision note if the plan changes materially.
 - For AI-executable tasks, include a linked AI Agent task card ID.
 
-### 5. Quality Gates
+### 6. Open Questions
+
+Create `05-open-questions.md` for unresolved engineering execution questions. Carry forward upstream blockers and add delivery-specific blockers such as owner gaps, environment access, CI readiness, database approval, release window, security review, and AI coding permissions. Each item must include owner, impact, blocker status, and next action.
+
+### 7. Quality Gates
 
 Define gates:
 
@@ -199,9 +222,9 @@ Artifact-specific gate examples:
 | API/data contract | Reviewed by frontend/backend/data owner |
 | AI Agent task card | Contains input docs, allowed/forbidden scope, execution steps, validation commands, failure handling, and report format |
 
-### 6. AI Coding Agent Execution
+### 8. AI Coding Agent Execution
 
-When the team uses AI programming/vibe coding (or the user says coding agents will implement work), generate `{project-name}-AI-Agent任务卡.md` and task cards that an AI coding agent can execute directly:
+When the team uses AI programming/vibe coding (or the user says coding agents will implement work), generate `05-ai-coding-task-cards.md` and task cards that an AI coding agent can execute directly:
 
 1. One task card per coherent development task.
 2. Include input documents and relevant FR/AC/TC.
@@ -211,7 +234,7 @@ When the team uses AI programming/vibe coding (or the user says coding agents wi
 6. Define final report format.
 7. Mark database, production, credential, dependency, and architecture changes that require human approval.
 
-### 7. Database Change Control
+### 9. Database Change Control
 
 When database/schema/data migration is involved:
 
@@ -236,34 +259,28 @@ Never claim a database change has been applied unless the user provides executio
 > **状态**：草案 | 已确认
 
 ## 1. 输入与范围
-
 ## 2. 团队角色与职责
 | 角色 | 人员/占位 | 职责 | 备注 |
 |------|-----------|------|------|
 
 ## 3. RACI
-| 工作项 | R 负责 | A 审批 | C 咨询 | I 知会 |
+| 工作项 | R 负责 | A 批准 | C 咨询 | I 知会 |
 |--------|--------|--------|--------|--------|
 
 ## 4. 模块/功能归属
-| 模块/功能 | Owner | 协作方 | 关联FR/AC/TC | 备注 |
-|-----------|-------|--------|--------------|------|
+| 模块/功能 | Owner | 依赖 | 关联 FR/AC/TC | 备注 |
+|-----------|-------|------|--------------|------|
 
-## 5. 关键工程制品归属
-| 制品 | Owner | Reviewer | 关联模块/功能 | 通过标准 |
-|------|-------|----------|---------------|----------|
-| Agent工作流/职责 | 技术负责人/AI负责人 | 产品+技术+测试 | ... | 职责、权限、时序、兜底清晰 |
-| 关键逻辑伪代码 | 技术负责人/开发 | 技术负责人 | ... | 覆盖核心分支与异常 |
-| AI Prompt包 | AI/后端 | 产品+测试+技术 | ... | Schema/兜底/样例齐全 |
-| Mermaid图 | 技术负责人 | 产品+开发+测试 | ... | 与开发说明一致 |
-| API/数据契约 | 后端/数据 | 前端+测试 | ... | 字段、错误码、权限明确 |
+## 5. 评审归属
+| 评审对象 | Owner | Reviewer | 关联模块/功能 | 通过标准 |
+|----------|-------|----------|---------------|----------|
 
 ## 6. 任务依赖与里程碑
 | 任务ID | 任务 | 模块 | FR/AC/TC | 优先级 | 估时 | 依赖 | Owner | 完成标准 | AIC（若 AI 编码） |
 |--------|------|------|----------|--------|------|------|-------|----------|-------------------|
-| T-01 | ... | ... | FR-001 / AC-01 / TC-001 | P0 | 2d | — | 后端 | TC-001 通过；API 与开发说明一致 | AIC-001 |
+| T-01 | ... | ... | FR-001 / AC-01 / TC-001 | P0 | 2d | - | 后端 | TC-001 通过；API 与开发说明一致 | AIC-001 |
 
-## 7. 风险、阻塞与升级
+## 7. 风险与未决问题
 ```
 
 ### Todolist
@@ -278,7 +295,7 @@ Never claim a database change has been applied unless the user provides executio
 - [ ] 确认环境、依赖、权限与配置
 
 ## M2 功能开发
-- [ ] 实现 ...（关联 FR-... / AC-... / TC-...；AI任务卡：AIC-...）
+- [ ] 实现 ...（关联 FR-... / AC-... / TC-...；AI 任务卡：AIC-...）
 
 ## M3 测试与修复
 - [ ] 执行 P0/P1 测试用例并记录结果
@@ -292,7 +309,7 @@ Never claim a database change has been applied unless the user provides executio
 Use the same field set as [references/ai-agent-execution.md](references/ai-agent-execution.md). One card per coherent dev task; link from todolist and assignment plan (`T-...` / `AIC-...`).
 
 ```markdown
-# {项目名} AI-Agent任务卡
+# {项目名} AI-Agent 任务卡
 
 > **用途**：供 Codex / Claude Code / Cursor 等 AI 编程 Agent 与人类开发共同执行。
 > **执行原则**：一次只执行一个任务卡；不得扩大范围；遇到冲突、开放问题未关闭或高风险操作先停止并请求人工确认。
@@ -302,33 +319,21 @@ Use the same field set as [references/ai-agent-execution.md](references/ai-agent
 | 项 | 内容 |
 |----|------|
 | 任务目标 | ... |
-| 人工负责人 | ... |
-| AI 执行方 | Codex / Claude Code / Cursor / 其他 |
+| 业务价值 | ... |
+| AI 执行环境 | Codex / Claude Code / Cursor / 其他 |
 | 关联任务 | T-...（分工计划 / todolist） |
 | 关联需求 | FR-... / AC-... / TC-... |
 | 输入文档 | PRD v...；开发说明 v...；测试用例 v...；（可选）工程交付检查清单 |
-| 先读再改 | 须先阅读的文件/文档路径列表 |
+| 先读路径 | 目录/文件/模块（尽量具体） |
 | 允许修改 | 目录/文件/模块（尽量具体，如 `backend/src/api/transactions/`） |
-| 禁止修改 | 无关模块；目标库执行/迁移；生产配置；密钥；未经批准的大依赖 |
+| 禁止修改 | 无关模块；目标库执行/迁移；生产配置；密钥；未批准的大依赖 |
 | 数据库/脚本范围 | 无 / 仅生成草案 SQL（列脚本文件名） |
 | 执行步骤 | 1. ... 2. ... 3. ... |
 | 验证命令 | `npm test` / `pytest ...` / 等可复制命令；无自动化则写「无，见手工验证」 |
 | 手工验证 | 与 TC-... 对应的步骤（若自动化不足） |
 | 完成标准 | 可判定通过/失败（对齐 TC/AC） |
-| 失败处理 | 测试失败、需求冲突、OQ 未关闭 → 停止并提问 |
-| 回报格式 | 见下方「AIC-001 执行报告」模板 |
-
-### AIC-001 执行报告（Agent 完成后填写）
-
-| 项 | 内容 |
-|----|------|
-| 状态 | Done / Blocked / Partial |
-| 变更文件 | ... |
-| 已完成需求 | FR-... / TC-... |
-| 验证执行 | 命令与结果 |
-| 已知风险 | ... |
-| 需人工确认 | ... |
-| 未触碰范围 | ... |
+| 失败处理 | 测试失败、需求冲突、权限不足、发现 OQ 时停止并报告 |
+| 回报格式 | 变更摘要、验证结果、未完成项、风险 |
 ```
 
 ### Delivery Checklist
@@ -337,8 +342,8 @@ Use the same field set as [references/ai-agent-execution.md](references/ai-agent
 # {项目名} 工程交付检查清单
 
 ## 1. Definition of Done
-| 项 | 要求 | 证据 | 状态 |
-|----|------|------|------|
+| 项 | 通过标准 | 证据 | 状态 |
+|----|----------|------|------|
 
 ## 2. 质量门禁
 | 门禁 | 检查项 | 负责人 | 通过标准 |
@@ -348,14 +353,14 @@ Use the same field set as [references/ai-agent-execution.md](references/ai-agent
 | ADR | 触发原因 | 决策范围 | Owner | 状态 |
 |-----|----------|----------|-------|------|
 
-## 4. 工程制品评审
-| 制品 | 检查项 | 负责人 | 通过标准 | 状态 |
+## 4. 交付物评审
+| 交付物 | 检查项 | 负责人 | 通过标准 | 状态 |
 |------|--------|--------|----------|------|
-| Agent工作流 | 职责、工具权限、时序、人审、兜底 | 产品/技术/测试 | 与PRD和开发说明一致 | ... |
-| 伪代码 | 核心逻辑、异常、权限、数据一致性 | 技术负责人 | 与FR/AC/TC一致 | ... |
-| Prompt包 | System/User Prompt、Schema、兜底、评估样例 | 产品/技术/测试 | 可测试、可回滚、可监控 | ... |
-| Mermaid图 | 流程/时序/状态/ER/架构 | 技术负责人 | 与开发任务一致 | ... |
-| AI任务卡 | 输入、边界、步骤、验证、回报格式 | 技术负责人 | AI可直接执行且不越权 | ... |
+| Agent 工作流 | 职责、工具权限、时序、人工介入、兜底 | 产品/技术/测试 | 与 PRD 和开发说明一致 | ... |
+| 伪代码 | 核心逻辑、异常、权限、数据一致性 | 技术负责人 | 与 FR/AC/TC 一致 | ... |
+| Prompt 包 | System/User Prompt、Schema、安全边界、评估样例 | 产品/技术/测试 | 可复现、可评估、可兜底 | ... |
+| Mermaid 图 | 流程/时序/状态/ER/架构 | 技术负责人 | 与开发任务一致 | ... |
+| AI 任务卡 | 输入、边界、步骤、验证、回报格式 | 技术负责人 | AI 可直接执行且不越权 | ... |
 
 ## 5. 发布与回滚
 | 项 | 内容 | Owner | 状态 |
@@ -364,30 +369,23 @@ Use the same field set as [references/ai-agent-execution.md](references/ai-agent
 ## 6. 数据库/数据变更（如适用）
 > 以下 SQL / migration 脚本均为草案，尚未执行。需由 DBA / 数据工程师在目标环境审核、备份、评估影响后执行。AI Agent 不得直接执行目标数据库变更。
 
-### 6.1 脚本包清单
-| 脚本文件 | 类型 | 目标数据库/表/对象 | 用途 | 状态 | 人工处理人 | 执行顺序 |
-|---------|------|-------------------|------|------|------------|----------|
-| 001_create_database_{database}.sql | DDL-数据库创建 | {database} | 创建数据库/Schema | DRAFT / NOT EXECUTED | DBA/数据工程师 | 1 |
-| 010_create_table_{table}.sql | DDL-表创建 | {table} | 创建数据表 | DRAFT / NOT EXECUTED | DBA/数据工程师 | 2 |
-| 020_alter_table_{table}.sql | DDL-表结构修改 | {table} | 字段/约束变更 | DRAFT / NOT EXECUTED | DBA/数据工程师 | 3 |
-| 025_create_index_{table}_{index}.sql | DDL-索引/约束 | {table}.{index} | 新增索引/约束 | DRAFT / NOT EXECUTED | DBA/数据工程师 | 4 |
-| 030_seed_data_{table}.sql | DML-初始化数据 | {table} | 基础字典/配置数据 | DRAFT / NOT EXECUTED | DBA/数据工程师 | 5 |
-| 040_update_data_{table}.sql | DML-数据创建/修改 | {table} | 数据修正/批量更新 | DRAFT / NOT EXECUTED | DBA/数据工程师 | 6 |
-| 050_migrate_data_{table}.sql | Migration-数据迁移 | {table} | 回填/迁移/兼容处理 | DRAFT / NOT EXECUTED | DBA/数据工程师 | 7 |
-| 090_rollback_{table_or_change}.sql | Rollback | {table_or_change} | 回滚或补偿 | DRAFT / NOT EXECUTED | DBA/数据工程师 | 应急 |
-| 100_verify_{table_or_change}.sql | Verification | {table_or_change} | 校验数量/约束/样例 | DRAFT / NOT EXECUTED | DBA/数据工程师 | 执行后 |
-
-### 6.2 数据库任务门禁
-| 检查项 | 通过标准 | 负责人 | 状态 |
-|-------|----------|--------|------|
-| 脚本拆分 | 已按类型、数据库、表或对象拆分，避免大而全脚本 | 技术负责人/DBA | ... |
-| 审核边界 | 所有脚本均标记未执行，并指定 DBA/数据工程师审核执行 | 技术负责人 | ... |
-| 回滚校验 | 每个高风险变更有回滚/补偿与校验脚本 | DBA/数据工程师 | ... |
-| AI执行边界 | AI任务卡禁止直接连接或修改目标数据库 | 技术负责人 | ... |
+### 6.1 脚本清单
+| 脚本文件 | 类型 | 目标对象 | 用途 | 状态 | 人工审核人 | 执行顺序 |
+|----------|------|----------|------|------|------------|----------|
+| 001_create_database_{database}.sql | DDL-database-create | {database} | 创建数据库/Schema | DRAFT / NOT EXECUTED | DBA/数据工程师 | 1 |
+| 010_create_table_{table}.sql | DDL-table-create | {table} | 创建表 | DRAFT / NOT EXECUTED | DBA/数据工程师 | 2 |
+| 020_alter_table_{table}.sql | DDL-table-alter | {table} | 字段/约束变更 | DRAFT / NOT EXECUTED | DBA/数据工程师 | 3 |
+| 025_create_index_{table}_{index}.sql | DDL-index | {table}.{index} | 创建索引/约束 | DRAFT / NOT EXECUTED | DBA/数据工程师 | 4 |
+| 030_seed_data_{table}.sql | DML-seed | {table} | 初始化参考数据 | DRAFT / NOT EXECUTED | DBA/数据工程师 | 5 |
+| 040_update_data_{table}.sql | DML-update | {table} | 数据修正/补偿 | DRAFT / NOT EXECUTED | DBA/数据工程师 | 6 |
+| 050_migrate_data_{table}.sql | Migration | {table} | 迁移/回填 | DRAFT / NOT EXECUTED | DBA/数据工程师 | 7 |
+| 090_rollback_{table_or_change}.sql | Rollback | {table_or_change} | 回滚 | DRAFT / NOT EXECUTED | DBA/数据工程师 | 按需 |
+| 100_verify_{table_or_change}.sql | Verification | {table_or_change} | 校验 | DRAFT / NOT EXECUTED | DBA/数据工程师 | 执行后 |
 ```
 
 ## Self-Check
 
+- [ ] Required default outputs are present or explicitly scoped out: `05-engineering-assignment-plan.md`, `05-engineering-delivery-guide.md`, `05-todolist.md`, `05-delivery-checklist.md`, and `05-open-questions.md`.
 - [ ] Source document versions and approval state are explicit.
 - [ ] Tasks trace to FR/AC/TC or engineering prerequisites.
 - [ ] RACI and owners are clear.
@@ -396,11 +394,15 @@ Use the same field set as [references/ai-agent-execution.md](references/ai-agent
 - [ ] Agent workflow/design, pseudocode, Prompt Packages, diagrams, API/data contracts, and tests have explicit owners and review gates when present.
 - [ ] Outputs use Markdown/Mermaid/code blocks so they can be used in Codex, Claude Code, Cursor, and similar agents.
 - [ ] Every Mermaid block passes compatibility checks: closed code fence, valid diagram type, English IDs, Chinese only in labels/aliases, no high-risk edge labels such as `-.label.->`, and no punctuation-heavy labels on edges.
-- [ ] When AI coding/vibe coding is in scope, `{project-name}-AI-Agent任务卡.md` is included (not only the human scheduling triad).
+- [ ] When AI coding/vibe coding is in scope, `{project-name}-AI-Agent浠诲姟鍗?md` is included (not only the human scheduling triad).
 - [ ] Every **implementation** todolist item links to an `AIC-xxx` that exists in the task-card file.
 - [ ] AI Agent task cards include: input docs, read-first paths, allowed/forbidden scope, steps, validation commands, manual verification when needed, failure handling, and report format (aligned with `references/ai-agent-execution.md`).
 - [ ] AI Agent task cards enforce one-task-at-a-time execution and human confirmation for scope, database, production, credential, dependency, or architecture changes.
 - [ ] Assignment-plan tasks include priority, estimate, and completion standard when the plan is used for execution (not only high-level RACI).
-- [ ] Quality gates use measurable pass criteria or are explicitly marked **human gate only** (avoid vague placeholders such as “TBD” without owner).
+- [ ] Quality gates use measurable pass criteria or are explicitly marked **human gate only** (avoid vague placeholders such as TBD without owner).
 - [ ] Database work generates scripts only, splits scripts by type and database/table/object, and clearly says human review/execution is required.
 - [ ] Scope changes are routed back to PRD/dev spec review.
+
+
+
+
