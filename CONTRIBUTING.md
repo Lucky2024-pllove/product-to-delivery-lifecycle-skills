@@ -1,36 +1,63 @@
 # Contributing
 
-本仓库为 **monorepo**，包含三条可独立挂载的 Agent Skill 流水线。欢迎 Issue / PR。
+本仓库是一个生产级 Skill monorepo，包含四个可独立挂载、也可串联使用的 Agent Skill。欢迎通过 Issue / PR 改进流程、模板、评测和文档。
 
-贡献者名单见 [CONTRIBUTORS.md](CONTRIBUTORS.md)（含维护者与 Codex / OpenAI AI 辅助说明）。
+贡献者名单见 [CONTRIBUTORS.md](CONTRIBUTORS.md)。
 
 ## 仓库结构
 
-| 子目录 | 技能 | 何时改这里 |
-|--------|------|------------|
-| [requirements-to-prd/](requirements-to-prd/) | 用户需求 → 需求分析 + PRD | 需求拆解、PRD 模板、方法论 references |
-| [prd-to-dev-spec/](prd-to-dev-spec/) | PRD → 开发说明 + 测试用例 + 确认单 | 研发交接、追溯链、伪代码/AI 实施 |
-| [engineering-delivery/](engineering-delivery/) | 定稿材料 → 分工 / todolist / 交付清单 | RACI、DoD、ADR、DB 脚本草案边界 |
+| 子目录 | 技能 | 何时修改 |
+|---|---|---|
+| [requirements-to-prd/](requirements-to-prd/) | 需求输入 -> 需求分析 / PRD | 需求拆解、JTBD、AI/Agent 分类、PRD 结构、验收标准 |
+| [interactive-prototyping/](interactive-prototyping/) | 产品输入 -> 交互式原型 | HTML 原型、Figma-ready 规格、低保真线框、原型确认清单、原型反馈修订 |
+| [prd-to-dev-spec/](prd-to-dev-spec/) | PRD / 原型 -> 开发说明 / 任务 / 测试用例 | 研发交接、接口/数据/状态设计、测试用例、开发确认单 |
+| [engineering-delivery/](engineering-delivery/) | 已确认材料 -> 工程交付执行 | 分工、todolist、DoD、质量门禁、发布/回滚、AI 编码任务卡 |
 
-各子目录另有专属贡献说明：**[requirements-to-prd/CONTRIBUTING.md](requirements-to-prd/CONTRIBUTING.md)** · **[prd-to-dev-spec/CONTRIBUTING.md](prd-to-dev-spec/CONTRIBUTING.md)** · **[engineering-delivery/CONTRIBUTING.md](engineering-delivery/CONTRIBUTING.md)**。技能专属规则以子目录为准。
+跨技能的生产流程规则见 [PRODUCTION-WORKFLOW.md](PRODUCTION-WORKFLOW.md)。技能专属规则以对应子目录的 `SKILL.md` 和 `references/` 为准。
 
 ## 提交流程
 
-1. 先确认改动属于哪个子目录；跨技能模板联动（如 FR/AC 命名、demo 金样）请在 PR 中一并说明。
-2. Fork → 基于 `main` 开分支，单次 PR 聚焦一个主题。
-3. PR 说明包含：**改了什么**、**为什么**、**如何验证**（可引用对应 `demo/TEST-RUN.md` 或 `SKILL.md` Self-Check）。
-4. 勿提交密钥、token、未脱敏业务机密；见 [SECURITY.md](SECURITY.md)。
+1. 先确认改动属于哪个子技能；跨技能模板联动需要在 PR 中说明影响链路。
+2. 单次 PR 聚焦一个主题，例如“补充原型评测”“优化 AI 分类规则”“更新 PRD 输出结构”。
+3. PR 说明应包含：改了什么、为什么改、如何验证。
+4. 不要提交密钥、token、真实客户数据、未脱敏业务材料或生产数据库导出。
+5. 如果改动 `SKILL.md` 的触发描述，应考虑补充或更新 eval。
 
-## Demo 回归（可选）
+## Eval 回归
 
-三技能共用 **DailyBill** 轻量用例，可按流水线顺序回归：
+根级生产评测：
 
+```text
+evals/evals.json
 ```
-requirements-to-prd/demo → prd-to-dev-spec/demo → engineering-delivery/demo
+
+`interactive-prototyping` 专项评测：
+
+```text
+interactive-prototyping/evals/evals.json
 ```
 
-不必逐字与金样相同，但 **FR/AC/TC 追溯关系** 应一致；全链路 **AC 编号统一为 `AC-{nn}`**（勿混用 `AC-001`）；`requirements-to-prd/demo/expected-traceability.md` 可作追溯参照。`engineering-delivery` 若按 AI 编码场景回归，还应具备 **AIC 任务卡** 且实现类 todolist 项链接 `AIC-xxx`。
+推荐回归顺序：
+
+```text
+requirements-to-prd
+-> interactive-prototyping
+-> prd-to-dev-spec
+-> engineering-delivery
+```
+
+按 `skill-creator` 的完整标准，静态结构检查通过不等于生产验收完成。生产发布前应运行 eval、保存输出、生成 reviewer 页面，并由用户 review 结果。
+
+## 文档一致性要求
+
+如果新增、删除或改名技能，需要同步更新：
+
+- 根 [README.md](README.md)
+- [README.en.md](README.en.md)
+- [PRODUCTION-WORKFLOW.md](PRODUCTION-WORKFLOW.md)
+- 根级 `evals/evals.json`
+- 对应子技能的 `SKILL.md`、`references/`、`evals/`
 
 ## 许可证
 
-本仓库原创部分以根目录 [LICENSE](LICENSE)（MIT）为准。
+本仓库原创部分以根目录 [LICENSE](LICENSE) MIT 许可证为准。

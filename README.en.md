@@ -1,153 +1,87 @@
 <div align="center">
-  <h1>req-to-prd-to-dev-eng-all-skills</h1>
+  <h1>product-to-delivery-lifecycle-skills</h1>
   <p>
-    <strong>Requirements → PRD → Dev spec → Engineering delivery</strong><br>
-    A monorepo of open <strong>SKILL.md</strong> packs for agents: turn user requirements into requirement analysis and a PRD, then into developer-facing specs and tests, then into assignments, DoD, and delivery checklists. Each subdirectory can be <strong>mounted alone</strong> or used in sequence. Outputs are <strong>Markdown-first</strong> for Cursor, Claude Code, Codex, and similar runtimes.
+    <strong>Requirements -> Analysis -> Prototype -> PRD -> Dev spec -> Engineering delivery</strong><br>
+    A product-to-delivery lifecycle skill suite for cross-team collaboration across product, prototyping, engineering, QA, and delivery. It is a production-oriented monorepo of open <strong>SKILL.md</strong> packs for agents. It turns product inputs into requirement analysis, interactive prototypes, PRDs, development specifications, test cases, task lists, and engineering delivery materials. Each subdirectory can be mounted alone or used in sequence.
   </p>
 </div>
 
-<p align="center">
-  <a href="./README.en.md"><img alt="English" src="https://img.shields.io/badge/English-DBEDFA"></a>
-  <a href="./README.md"><img alt="简体中文" src="https://img.shields.io/badge/简体中文-DFE0E5"></a>
-</p>
-
-<p align="center">
-  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="license"></a>
-  <img src="https://img.shields.io/badge/version-1.0.0-blue" alt="version">
-  <img src="https://img.shields.io/badge/Skill-pure%20SKILL.md-blueviolet" alt="SKILL">
-  <img src="https://img.shields.io/badge/agent--agnostic-Markdown%20ready-brightgreen" alt="agent agnostic">
-</p>
-
-⬇️ [中文](./README.md) · `monorepo` · `skill` · `prd` · `dev-spec` · `engineering`
-
----
-
-<details open>
-<summary><b>Contents</b></summary>
-
-- [What this solves](#what-this-solves)
-- [Three-skill pipeline](#three-skill-pipeline)
-- [Quick start](#quick-start)
-- [Repository layout](#repository-layout)
-- [Demo regression chain](#demo-regression-chain)
-- [Dependencies](#dependencies)
-- [Security & privacy](#security--privacy)
-- [Contributing & license](#contributing--license)
-
-</details>
+[Chinese](./README.md) | `monorepo` | `skill` | `prd` | `prototype` | `dev-spec` | `engineering`
 
 ---
 
 ## What this solves
 
-Early-stage product work often needs **consistent, traceable documents**—not bullet lists in chat. This repo splits the common path into three mountable skills, each with `SKILL.md`, `references/`, and optional `demo/`:
+Product work often needs a traceable document chain, not isolated chat output. This repository splits the path into four mountable skills so teams can start from raw requirements, a confirmed PRD, a prototype review, or engineering-ready materials.
 
-- **One stage only** — e.g. you already have a PRD → use `prd-to-dev-spec/` alone  
-- **Full pipeline** — requirements → PRD → dev spec/tests/confirmation → engineering delivery
-
----
-
-## Three-skill pipeline
+## Four-skill pipeline
 
 ```mermaid
 flowchart LR
-  R[User requirements] --> S1[requirements-to-prd]
-  S1 --> A[Analysis + PRD]
-  A --> S2[prd-to-dev-spec]
-  S2 --> B[Dev spec + tests + confirmation]
-  B --> S3[engineering-delivery]
-  S3 --> C[Assignments + todolist + checklist]
+  R[Raw requirement or product input] --> S1[requirements-to-prd]
+  S1 --> A[Requirement analysis + confirmation]
+  A --> S2[interactive-prototyping]
+  S2 --> P[Interactive prototype + confirmation]
+  P --> S1B[requirements-to-prd]
+  S1B --> PRD[Confirmed PRD]
+  PRD --> S3[prd-to-dev-spec]
+  S3 --> D[Dev spec + task list + test cases]
+  D --> S4[engineering-delivery]
+  S4 --> E[Assignment plan + todolist + quality gates]
 ```
 
-| Step | Directory | Input → output | Notes |
-|:--:|-----------|----------------|-------|
-| 1 | [requirements-to-prd/](requirements-to-prd/) | User requirements → **analysis + PRD** | EARS/GWT, atomization |
-| 2 | [prd-to-dev-spec/](prd-to-dev-spec/) | Reviewed PRD → **dev spec + tests + confirmation** | FR/AC traceability, UI/control detail, AI extensions |
-| 3 | [engineering-delivery/](engineering-delivery/) | Approved materials → **assignments + todolist + checklist** (+ **AI task cards** when coding agents implement) | RACI, DoD, AIC one-at-a-time; DB scripts as drafts only |
+| Step | Directory | Input -> output | Notes |
+|:--:|---|---|---|
+| 1 | [requirements-to-prd/](requirements-to-prd/) | Raw requirements -> requirement analysis and PRD | JTBD, FA/FR/AC, AI/Agent classification gate, open questions, confirmation checklist |
+| 2 | [interactive-prototyping/](interactive-prototyping/) | Raw requirements, requirement analysis, PRD, meeting notes, existing prototype feedback -> interactive prototype | HTML by default; Figma when tooling is available; Markdown/Mermaid low-fidelity fallback |
+| 3 | [prd-to-dev-spec/](prd-to-dev-spec/) | Confirmed PRD/prototype -> development specification, task list, test cases | Traceability, UI states, APIs, data model, implementation notes |
+| 4 | [engineering-delivery/](engineering-delivery/) | Approved materials -> assignments, todolist, quality gates, delivery checklist | RACI, DoD, review/release gates, optional AI coding task cards |
 
-See each subdirectory **README** for prompts and layout.
+## Prototype formats
 
----
+`interactive-prototyping` is multi-format:
+
+- HTML is the default portable interactive prototype format.
+- Figma is supported when the environment has Figma tools/plugins and the user asks for Figma output.
+- If Figma tooling is unavailable, output a Figma-ready prototype specification: pages, components, variants, states, interaction links, naming, layout notes, and handoff guidance.
+- Markdown tables and Mermaid diagrams are valid low-fidelity fallbacks for early validation.
 
 ## Quick start
 
-### Clone
-
-```bash
-git clone https://github.com/Lucky2024-pllove/req-to-prd-to-dev-eng-all-skills.git
-cd req-to-prd-to-dev-eng-all-skills
-```
-
-Add the **subdirectory you need** to your agent’s skills path (per Cursor / Claude Code docs). You do **not** need to mount the monorepo root.
-
-### Single skill
+Mount only the subdirectory you need in your agent skills path.
 
 | Goal | Mount | Sample prompt |
-|------|-------|---------------|
-| PRD pack | `requirements-to-prd/` | “Use requirements-to-prd SKILL.md for analysis + PRD.” |
-| PRD → engineering | `prd-to-dev-spec/` | “Use prd-to-dev-spec for dev spec, tests, confirmation checklist.” |
-| Delivery | `engineering-delivery/` | “Use engineering-delivery for assignment plan, todolist, delivery checklist.” |
-| Delivery + coding agents | `engineering-delivery/` | “Also output AI-Agent task cards; link implementation todolist items to AIC-xxx.” |
-
-### Full sequence
-
-1. [requirements-to-prd/SKILL.md](requirements-to-prd/SKILL.md)  
-2. [prd-to-dev-spec/SKILL.md](prd-to-dev-spec/SKILL.md)  
-3. [engineering-delivery/SKILL.md](engineering-delivery/SKILL.md)
-
----
+|---|---|---|
+| Requirement analysis and PRD | `requirements-to-prd/` | "Use requirements-to-prd to analyze this requirement, classify Traditional/AI-enhanced/AI-core, and produce confirmation questions." |
+| Interactive prototype | `interactive-prototyping/` | "Use interactive-prototyping to create a clickable prototype from this PRD and output a prototype guide and confirmation checklist." |
+| PRD to development package | `prd-to-dev-spec/` | "Use prd-to-dev-spec to produce the development specification, task list, and test cases." |
+| Engineering delivery | `engineering-delivery/` | "Use engineering-delivery to create assignments, todolist, quality gates, and release checklist." |
 
 ## Repository layout
 
 ```text
-req-to-prd-to-dev-eng-all-skills/
+product-to-delivery-lifecycle-skills/
 ├── README.md / README.en.md
-├── LICENSE
-├── CONTRIBUTING.md
-├── SECURITY.md
+├── PRODUCTION-WORKFLOW.md
+├── evals/
 ├── requirements-to-prd/
+├── interactive-prototyping/
 ├── prd-to-dev-spec/
 └── engineering-delivery/
 ```
 
-Typical per-skill contents: `SKILL.md`, `references/`, optional `demo/`, `agents/openai.yaml`, `README.md`.
+Each skill directory should contain `SKILL.md`, `references/`, and where useful `evals/`, `demo/`, `README`, `CONTRIBUTING`, and `SECURITY` files.
 
----
+## Evaluation
 
-## Demo regression chain
+Root production evals live in [evals/evals.json](evals/evals.json). The interactive prototype skill also has dedicated eval prompts in [interactive-prototyping/evals/evals.json](interactive-prototyping/evals/evals.json).
 
-Maintainers can run a lightweight **DailyBill** end-to-end check (structure/traceability, not byte-identical gold files):
+Static skill structure is not the same as production acceptance. Before release, run the skill-creator eval loop and review the generated outputs.
 
-| Stage | Path |
-|-------|------|
-| Requirements → analysis + PRD | [requirements-to-prd/demo/](requirements-to-prd/demo/) |
-| PRD → dev tri-pack | [prd-to-dev-spec/demo/](prd-to-dev-spec/demo/) |
-| Materials → delivery | [engineering-delivery/demo/](engineering-delivery/demo/) |
+## Security and privacy
 
----
+Do not commit secrets, private business data, API keys, model credentials, database credentials, or production data exports. Database work should produce draft scripts for human review, not connect directly to target databases.
 
-## Dependencies
+## License
 
-| Dependency | Applies to | Required? |
-|------------|------------|-----------|
-| SKILL.md-capable agent | All | **Yes** |
-| Markdown / Mermaid | Reading long outputs | No |
-
----
-
-## Security & privacy
-
-Do not commit app secrets, tokens, unredacted business data, or database connection strings. See [SECURITY.md](SECURITY.md) and per-skill `SECURITY.md` files.
-
----
-
-## Contributing & license
-
-**Contributors**: [CONTRIBUTORS.md](CONTRIBUTORS.md) (maintainer Lucky-WPL; [Codex](https://github.com/openai/codex) / OpenAI for AI-assisted drafting and optimization).
-
-Issues and PRs welcome — [CONTRIBUTING.md](CONTRIBUTING.md). Skill-specific notes live in each subdirectory’s `CONTRIBUTING.md`.
-
-- **Original work**: root [LICENSE](LICENSE) (**MIT**)  
-- **Upstream snapshots** in `requirements-to-prd/references/`: follow upstream licenses — [references/README.en.md](requirements-to-prd/references/README.en.md)
-
-**Disclaimer**: Outputs are planning and engineering coordination aids—not legal, compliance, architecture/security sign-off, or ops approval.
+MIT. See [LICENSE](LICENSE).

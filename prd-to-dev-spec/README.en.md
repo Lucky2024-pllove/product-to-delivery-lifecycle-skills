@@ -47,7 +47,7 @@
 
 Once a PRD is approved, engineering and QA still need implementable **module/menu/API/data designs**, executable **tests tied to acceptance criteria**, and a **gatekeeping checklist** that closes open questions before coding starts. AI-heavy programs also need PRD prose translated into **workflow boundaries, tool/data permissions, prompt shapes, and operational fallbacks**—otherwise implementation becomes guesswork.
 
-**prd-to-dev-spec** encodes the default tri-doc package, traceability chain `FA → FR → AC → modules/APIs/tests/tasks`, and the explicit “draft on unbaselined PRD” disclaimer (sources: opening sections & Operating Rules in `SKILL.md`).
+**prd-to-dev-spec** encodes the default complete development handoff package, traceability chain `FA → FR → AC → modules/APIs/tests/tasks`, and the explicit “draft on unbaselined PRD” disclaimer (sources: opening sections & Operating Rules in `SKILL.md`).
 
 ---
 
@@ -106,7 +106,7 @@ Recommended: symlink or copy this repo into each agent vendor’s skill director
 
 ## How to use
 
-### 1. Default: coordinated tri-doc drop
+### 1. Default: complete development handoff package
 
 Paste the PRD (with version + project labels). Require full adherence to `SKILL.md` sections and traceability tables; tests must stem from AC + technical logic rather than paraphrased marketing copy.
 

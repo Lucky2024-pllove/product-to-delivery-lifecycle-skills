@@ -16,7 +16,7 @@
   <img src="https://img.shields.io/badge/version-1.0.0-blue" alt="version">
   <img src="https://img.shields.io/badge/Skill-pure%20SKILL.md-blueviolet" alt="SKILL">
   <img src="https://img.shields.io/badge/agent--agnostic-SKILL.md%20ready-brightgreen" alt="agent agnostic">
-  <a href="https://github.com/Lucky2024-pllove/req-to-prd-to-dev-eng-all-skills"><img src="https://img.shields.io/badge/GitHub-monorepo-181717?logo=github" alt="GitHub repository"></a>
+  <a href="https://github.com/Lucky2024-pllove/product-to-delivery-lifecycle-skills"><img src="https://img.shields.io/badge/GitHub-monorepo-181717?logo=github" alt="GitHub repository"></a>
 </p>
 
 ⬇️ [English](./README.en.md) · `skill` · `prd` · `agent-agnostic`
@@ -48,7 +48,7 @@
 
 产品/项目早期收到**用户需求**时，团队既需要一份能判断「真正问题、可行方案、功能拆解」的**需求分析文档**，也需要一份**结构完整、可测试、可排期**的 PRD，便于设计、研发、测试、业务对齐，并作为下游 `prd-to-dev-spec` 的输入。
 
-**requirements-to-prd** 在 `SKILL.md` 里约定双文档输出、项目名文件命名、功能原子化、EARS / GWT、范围与自检清单；默认交付 **Markdown**（对话全文或本地文件）。
+**requirements-to-prd** 在 `SKILL.md` 里约定完整阶段包输出、项目名文件命名、功能原子化、EARS / GWT、范围与自检清单；默认交付 **Markdown**（对话全文或本地文件）。
 
 ---
 
@@ -56,7 +56,7 @@
 
 | | 仅聊天罗列功能点 | 使用本技能 |
 |---|------------------|------------|
-| **结构** | 段落零散、难对齐验收 | 需求分析 + PRD 双文档（含优先级、Out of Scope、指标） |
+| **结构** | 段落零散、难对齐验收 | 需求分析 + PRD + 配套阶段文档 + guide/open questions/confirmation 阶段包（含优先级、Out of Scope、指标） |
 | **需求表述** | 形容词多、难测试 | EARS、Given-When-Then、NFR/数据/权限更易测 |
 | **方法论** | 每次重讲拆解规则 | `references/` 可渐进加载，主 Skill 保持精简 |
 | **下游交接** | PRD 口径不稳 | 定稿后可对接 monorepo 内 `prd-to-dev-spec` |
@@ -66,7 +66,7 @@
 ## 一句话怎么用
 
 ```
-我有一段产品需求（如下），请按 requirements-to-prd 的 SKILL.md 输出需求分析文档和 PRD 两份 Markdown；
+我有一段产品需求（如下），请按 requirements-to-prd 的 SKILL.md 输出需求分析文档、PRD 及配套 guide/open questions/confirmation Markdown；
 文件名带项目名，先只在对话里成文。
 ```
 
@@ -108,7 +108,7 @@ PRD 经人工评审并标注**已基线**后，可交给同仓库 [prd-to-dev-sp
 
 | 目标 | 示例提示 |
 |------|----------|
-| 双文档 | 「需求：……请输出需求分析文档和 PRD，两份文件名都带项目名。」 |
+| 完整阶段包 | 「需求：……请输出需求分析、PRD、guide、open questions、confirmation，并按编号管线文件名保存。」 |
 | 仅 PRD | 「需求：……只输出 PRD，第 5 节用 EARS 编号，第 10 节含 GWT，第 11 节含 MVP/Out of Scope。」 |
 | PRD + 配图信号 | 「若命中 diagram-guide 的配图条件，请补 Mermaid 流程图与数据关系说明。」 |
 | 流水线下一步 | 「PRD 已基线，请按 prd-to-dev-spec 产出开发说明、测试用例、确认单。」 |
@@ -119,7 +119,7 @@ PRD 经人工评审并标注**已基线**后，可交给同仓库 [prd-to-dev-sp
 
 | 路径 | 说明 |
 |------|------|
-| [SKILL.md](SKILL.md) | 主技能：何时调用、双文档流程、文件命名、模板、自检清单 |
+| [SKILL.md](SKILL.md) | 主技能：何时调用、完整阶段包流程、文件命名、模板、自检清单 |
 | [references/](references/README.md) | 需求拆解、方案可行性、AI PRD、验收测试边界、方法论、配图 |
 | [demo/](demo/README.md) | 固定输入与回归金样：需求分析文档、PRD、[TEST-RUN.md](demo/TEST-RUN.md) |
 | [README.md](README.md) / [README.en.md](README.en.md) | 本说明（中/英） |

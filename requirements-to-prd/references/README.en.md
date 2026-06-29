@@ -4,7 +4,7 @@
 
 **Requirement analysis / PRD methodology references**
 
-This folder is the **progressive reference layer** for the Agent skill [`requirements-to-prd`](../SKILL.md): the parent `SKILL.md` holds the dual-document workflow and templates; here we keep requirement decomposition, feasibility, AI PRD patterns, acceptance/testing boundaries, methodology, and diagram rules so the main skill stays lean.
+This folder is the **progressive reference layer** for the Agent skill [`requirements-to-prd`](../SKILL.md): the parent `SKILL.md` holds the complete stage-package workflow and templates; here we keep requirement decomposition, feasibility, AI PRD patterns, acceptance/testing boundaries, methodology, and diagram rules so the main skill stays lean.
 
 | Main skill | Parent |
 |------------|--------|

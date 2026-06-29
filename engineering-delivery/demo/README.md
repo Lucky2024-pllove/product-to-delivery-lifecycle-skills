@@ -18,7 +18,7 @@
 | [expected-ai-agent-task-cards.md](expected-ai-agent-task-cards.md) | **AI-Agent 任务卡金样**（AIC-001/002） |
 | [TEST-RUN.md](TEST-RUN.md) | 回归记录 |
 
-上游开发三件套金样见 [`prd-to-dev-spec/demo/`](../prd-to-dev-spec/demo/)。
+上游开发三件套金样见 [`prd-to-dev-spec/demo/`](../../prd-to-dev-spec/demo/)。
 
 ## 如何通过自检
 
@@ -36,3 +36,8 @@
 - 本技能根目录为 `engineering-delivery/`。
 - 上游：`prd-to-dev-spec`；更上游：`requirements-to-prd`。
 - 见 [../SECURITY.md](../SECURITY.md) 勿提交连接串与密钥。
+
+
+## Production package regression
+
+- [ ] Demo or test run verifies the stage package includes the natural-language guide, open-question list, and confirmation checklist required by `references/production-pipeline-rules.md`.

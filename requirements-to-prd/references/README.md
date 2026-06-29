@@ -4,7 +4,7 @@
 
 **需求分析 / PRD 方法论附件**
 
-本目录是 Agent Skill [`requirements-to-prd`](../SKILL.md) 的**渐进式资料层**：主文件 `SKILL.md` 负责双文档工作流与模板；此处放需求拆解、方案可行性、AI PRD、验收测试边界、方法论速查与配图规则，避免上下文塞满大段说明。
+本目录是 Agent Skill [`requirements-to-prd`](../SKILL.md) 的**渐进式资料层**：主文件 `SKILL.md` 负责完整阶段包工作流与模板；此处放需求拆解、方案可行性、AI PRD、验收测试边界、方法论速查与配图规则，避免上下文塞满大段说明。
 
 | 主 Skill | 父目录 |
 |----------|--------|
@@ -68,7 +68,7 @@ references/
 
 | 内容 | 放在哪里 |
 |------|----------|
-| 双文档输出流程、文件命名、主模板、自检清单 | [../SKILL.md](../SKILL.md) |
+| 完整阶段包输出流程、文件命名、主模板、自检清单 | [../SKILL.md](../SKILL.md) |
 | 需求拆解、功能原子化、EARS 转换 | [requirement-decomposition.md](requirement-decomposition.md) |
 | 候选方案与可行性判断 | [solution-feasibility.md](solution-feasibility.md) |
 | AI/传统方案组合写法 | [ai-prd-patterns.md](ai-prd-patterns.md) |

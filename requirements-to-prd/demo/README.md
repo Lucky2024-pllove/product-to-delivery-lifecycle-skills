@@ -2,7 +2,7 @@
 
 本目录仅用于维护者回归验证，不作为日常生成上下文。正常使用 [../SKILL.md](../SKILL.md) 时，不应读取本目录，除非用户明确要求检查 demo 或做回归。
 
-固定输入用于验证技能是否能输出两份协调文档：**需求分析文档**与**PRD**。
+固定输入用于验证技能是否能输出完整阶段包：**需求分析文档**与**PRD**。
 
 ## 文件
 
@@ -34,3 +34,8 @@
 
 - 本技能根目录为 `requirements-to-prd/`。  
 - 交付物为 Markdown；勿将真实业务机密或未脱敏凭证提交公开库：见 [../SECURITY.md](../SECURITY.md)。
+
+
+## Production package regression
+
+- [ ] Demo or test run verifies the stage package includes the natural-language guide, open-question list, and confirmation checklist required by `references/production-pipeline-rules.md`.
