@@ -1,117 +1,98 @@
-﻿# Production Pipeline Rules
+# Product-to-Delivery Collaboration Rules
 
-Use these rules across the requirement-to-delivery skill suite.
+Use these rules across the five specialists. The standard full-product route is stage-gated; bounded shortcut work remains possible only when the user explicitly requests it and the result is clearly marked as partial or draft.
 
-## 1. Standard gated workflow
-
-Recommended full path:
+## 1. Standard route and gates
 
 ```text
-Raw requirement
--> Requirement analysis document
--> user confirmation
--> Interactive prototype
--> user confirmation
--> PRD
--> user confirmation
--> Development specification, development task list, test cases
--> user confirmation
--> Engineering delivery plan, todolist, quality gates, optional AI coding task cards
+Raw inputs
+  → requirements-specification
+  → confirmed requirements specification
+  → interactive-prototyping
+  → confirmed prototype and interaction handoff
+  → requirements-to-prd
+  → baselined PRD
+  → prd-to-dev-spec
+  → development specification
+  → engineering-delivery (optional execution and release governance)
 ```
 
-The flow is recommended, not mandatory. A user may start from any stage or skip stages, but skipped gates must be marked as assumptions and risks.
+Gate requirements:
 
-## 2. Every stage has four outputs
+1. Prototype baselining requires a confirmed requirements specification. Freeze the confirmed version as `Baselined` before it becomes a formal PRD input.
+2. PRD baselining requires a baselined requirements specification and confirmed prototype.
+3. A complete D3 development specification requires the baselined requirements specification, confirmed prototype, and baselined PRD.
+4. Engineering delivery remains optional after development specification unless the user requests planning, governance, release, or rollback artifacts.
 
-For every stage, produce or explicitly account for:
+## 2. Bounded shortcuts
 
-1. A structured technical/machine-readable document.
-2. A natural-language guide for non-technical stakeholders.
-3. An open-question list using `OQ-{nn}` with owner, impact, and blocker status.
-4. A confirmation checklist stating what the user must confirm before the next stage.
+Do not force the full pipeline for a genuinely standalone audit, backend-only contract, defect, internal engineering objective, or small change where an upstream artifact is irrelevant. A shortcut must:
 
-## 3. AI/Agent classification gate
+- be explicitly requested or clearly bounded by the user;
+- use `Draft` or `Conditionally ready`, never claim the skipped gate is baselined;
+- identify affected assumptions and safe-to-use scope;
+- avoid inventing missing product or interaction decisions;
+- require the normal gates before full product or release readiness.
 
-Before adding AI/Agent design, classify the product/feature:
-
-| Type | Meaning | Documentation rule |
-|---|---|---|
-| Traditional | CRUD, forms, workflow, reports, permissions, deterministic configuration | Do not add AI/Agent chapters; state that AI/Agent is not in scope. |
-| AI-enhanced | Product works without AI, but AI helps with summary, extraction, classification, semantic search, drafts, recommendations, risk hints | Add AI capability list, human confirmation, confidence/fallback, permissions, audit, evaluation. |
-| AI-core | Core value depends on LLM reasoning/generation, autonomous or multi-step Agent tool use, model-driven workflow | Add full Agent workflow, tools, prompts, evaluation, monitoring, safety, rollback, human-in-loop. |
-
-The model should make an initial classification and explain the reason. The user must be able to confirm or override it. If the user does not confirm but asks to continue, mark the classification as `Pending confirmation` and block implementation of AI-specific work until confirmed.
-
-## 4. JTBD requirement analysis
-
-Requirement analysis must include a practical JTBD table:
-
-| Role | Situation | Motivation | Expected progress | Functional job | Emotional job | Social job |
-|---|---|---|---|---|---|---|
-
-Use JTBD to explain why users need the capability, not as theoretical filler.
-
-## 5. Output folder and naming
-
-If the user specifies an output folder, write all artifacts there. If not, use the stage-specific default folder: `PRD/` for requirement analysis and PRD, `Prototype/` for interactive prototype work, `Dev-Spec/` for development handoff artifacts, and `Engineering-Delivery/` for engineering execution artifacts.
-
-Never overwrite existing files. Add version suffixes such as `-v0.2`, `-v2`, or a timestamp.
-
-Recommended stage files:
-
-```text
-01-requirement-analysis.md
-01-requirement-analysis-guide.md
-01-open-questions.md
-02-interactive-prototype.html
-02-prototype-guide.md
-02-prototype-confirmation.md
-03-prd.md
-03-prd-guide.md
-03-traceability-matrix.md
-03-open-questions.md
-03-prd-confirmation.md
-04-development-spec.md
-04-development-guide.md
-04-development-task-list.md
-04-test-cases.md
-04-open-questions.md
-04-development-confirmation.md
-05-engineering-assignment-plan.md
-05-engineering-delivery-guide.md
-05-todolist.md
-05-delivery-checklist.md
-05-open-questions.md
-05-ai-coding-task-cards.md
-```
-
-## 6. Large-document strategy
-
-When the expected output is large, generate in chunks:
-
-1. Create chapter or module drafts.
-2. Check consistency: scope, IDs, FA/FR/AC/TC traceability, AI classification, open questions.
-3. Merge into the final document.
-4. Produce a concise change/merge summary.
-
-Do not produce one giant document in a single pass when it risks losing context or traceability.
-
-## 7. Shortcut risk statement
-
-When a user skips an upstream stage, include this note in the output:
+Use this note when a missing stage materially affects the result:
 
 ```markdown
-> Shortcut risk: This document was generated without a confirmed {missing stage}. The following sections contain assumptions and must be reviewed before downstream use: ...
+> Shortcut note: Produced without confirmed {source}. Affected scope: {...}. Safe use: {...}. Required review before: {...}.
 ```
 
-## 8. Baseline status
+## 3. Artifact authority
 
-All generated artifacts are Draft until the user confirms them. Use:
+| Artifact | Owns |
+|---|---|
+| Requirements specification | Business intent, users, scope, FR/BR/NFR, product flows, acceptance intent |
+| Prototype | Information architecture, pages, interaction flows, interface states and feedback |
+| PRD | Consolidated release scope, priority, product decisions and cross-artifact mapping |
+| Development specification | Modules, APIs, data, algorithms, technical errors, tests and implementation tasks |
+| Engineering delivery | Ownership, work packages, gates, execution, release and rollback governance |
 
-- Draft
-- In Review
-- Confirmed
-- Baselined
-- Changed after baseline
+A downstream artifact must not silently redefine an upstream decision. When sources conflict, first compare versions and approved change records. If no approved precedence exists, block only the affected scope and route the issue to the owning artifact.
 
-Do not hand off a document as a development baseline unless the user has confirmed it or explicitly asks for a draft handoff with risk notes.
+## 4. Stable IDs and traceability
+
+- Product requirements: `GOAL-{nn}`, `NEED-{nn}`, `FR-{nn}`, `BR-{nn}`, `NFR-{nn}`, `PFLOW-{nn}`, `AC-{nn}`.
+- Interaction: `PAGE-{nn}`, `FLOW-{nn}`, `CMP-{nn}`, `INT-{nn}`, `STATE-{nn}`.
+- Development: `MOD-{nn}`, `FUNC-{nn}`, `API-{nn}`, `DATA-{nn}`, `TC-{nn}`, `TASK-{nn}`.
+- Delivery: `WP-{nn}`, `ADR-{nn}`, `GATE-{nn}`, `RISK-{nn}`, `REL-{nn}`.
+- Shared uncertainty: `OQ-{nn}`.
+
+Preserve IDs across revisions; mark removed IDs `Retired` and never reuse them. The full trace is:
+
+```text
+GOAL/NEED → FR/BR/NFR/PFLOW/AC
+          → PAGE/FLOW/INT/STATE
+          → PRD version and release scope
+          → MOD/FUNC/API/DATA
+          → TC/TASK/WP/GATE/evidence
+```
+
+Trace only actual artifacts. Use a quoted source or provisional local ID for an authorized shortcut.
+
+## 5. Status and change control
+
+Use `Draft`, `In Review`, `Confirmed`, `Baselined`, or `Changed after baseline`. Never represent an unconfirmed artifact as a baseline.
+
+For every revision record source, changed items, intentionally unchanged items, retired IDs, downstream impact, owner, and reconfirmation requirements. Prototype discoveries that change business scope or rules must return to the requirements specification before PRD baselining.
+
+## 6. Questions and partial progress
+
+- Ask blocking questions before completing affected scope.
+- Batch at most three important but reversible questions and continue unaffected work.
+- Record low-risk defaults as assumptions.
+- Material questions use `OQ-{nn}` with decision, options, recommendation, default, owner, impact and blocker status.
+
+## 7. AI scope
+
+Classify product functionality as `Traditional`, `AI-enhanced`, or `AI-core` only when AI affects the requested scope. Using an AI coding agent is an engineering execution choice and does not add product AI scope.
+
+## 8. Handoff contract
+
+Pass only source artifact names, versions and statuses; relevant stable IDs and confirmed decisions; assumptions and open questions; readiness; and the requested next action. Keep every artifact independently reviewable.
+
+## 9. Output folders
+
+Use the user-selected project root. Otherwise use the current explicit project root; do not scan unrelated parent or sibling directories. Use `docs/01-需求规格说明书/`, `docs/02-交互原型/`, `docs/03-产品PRD/`, `docs/04-开发规格/`, or `docs/05-工程交付/`. Create the missing stage folder before writing, keep process files under versioned `shaping/`, and never overwrite an existing final artifact. Follow `artifact-output-rules.md` for batching and assembly.

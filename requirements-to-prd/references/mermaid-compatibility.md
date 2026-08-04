@@ -1,6 +1,6 @@
 # Mermaid Compatibility Rules
 
-Use these rules for every Mermaid diagram in requirement analysis and PRD documents.
+Use these rules for every Mermaid diagram in PRD documents and shaping materials.
 
 ## Hard Rules
 

@@ -1,0 +1,41 @@
+name: Repository validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Validate documentation and metadata
+        run: python3 scripts/validate_repository.py
+      - name: Test deterministic artifact tools
+        run: python3 scripts/test_deterministic_tools.py
+      - name: Compile deterministic utilities
+        run: >-
+          python3 -m py_compile
+          scripts/validate_repository.py
+          scripts/test_deterministic_tools.py
+          requirements-specification/scripts/merge_markdown_parts.py
+          requirements-specification/scripts/prepare_artifact_workspace.py
+          requirements-to-prd/scripts/merge_markdown_parts.py
+          requirements-to-prd/scripts/prepare_artifact_workspace.py
+          interactive-prototyping/scripts/merge_markdown_parts.py
+          interactive-prototyping/scripts/prepare_artifact_workspace.py
+          interactive-prototyping/scripts/assemble_html_prototype.py
+          interactive-prototyping/scripts/validate_prototype.py
+          prd-to-dev-spec/scripts/merge_markdown_parts.py
+          prd-to-dev-spec/scripts/prepare_artifact_workspace.py
+          engineering-delivery/scripts/merge_markdown_parts.py
+          engineering-delivery/scripts/prepare_artifact_workspace.py

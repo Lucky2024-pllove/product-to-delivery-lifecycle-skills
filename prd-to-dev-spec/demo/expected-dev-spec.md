@@ -1,161 +1,77 @@
-# DailyBill 开发说明文档
+# DailyBill 开发规格
 
-> **文档状态**：基于未基线 PRD 的草案（回归金样）  
-> **PRD 版本**：v0.1  **日期**：2026-06-03  
-> **追溯**：UC-DEMO-BILL-DEV-01 · [input-prd.md](input-prd.md) · [expected-traceability.md](../../requirements-to-prd/demo/expected-traceability.md)
+> 状态：Ready for development；版本：DS-v1.0
+> 输入：RS-v1.0（Baselined）+ PT-v1.0（Confirmed）+ PRD-v1.0（Baselined）
 
-## 1. 文档说明与范围
+## 范围与技术约束
 
-| 项 | 内容 |
-|----|------|
-| 项目 | DailyBill 个人日账 |
-| 技术假设（回归） | Web MVP + REST API + 关系型库 `dailybill`；具体栈由团队选定 |
-| 模块 | M-01 记账、M-02 分析 |
-| Out of Scope | 投资建议、支付直连、多人账本、LLM 长文建议（V1） |
+实现流水创建、规则分类及修正、周期汇总。不得扩展投资建议、支付直连或多人账本。
+日志、错误和监控不得记录财务数据明文，以满足 `NFR-01`。
 
-## 2. 技术方案总览
+## 模块与功能
 
-```mermaid
-flowchart LR
-  subgraph client [Web_Client]
-    UI[Pages]
-  end
-  subgraph api [API_Layer]
-    TXN[transactions]
-    ANA[analytics]
-  end
-  subgraph data [Data]
-    DB[(PostgreSQL_or_SQLite)]
-  end
-  UI --> TXN
-  UI --> ANA
-  TXN --> DB
-  ANA --> DB
-```
+| 模块 | 功能 | 来源 |
+|---|---|---|
+| `MOD-01` 流水 | `FUNC-01` 创建并查询有效流水 | `FR-01/AC-01/PAGE-01/FLOW-01/INT-01/STATE-01` |
+| `MOD-01` 流水 | `FUNC-02` 推荐并修正分类 | `FR-02/AC-02/PAGE-01/INT-02/STATE-02` |
+| `MOD-02` 汇总 | `FUNC-03` 周期汇总有效流水 | `FR-03/BR-01/AC-03/PAGE-02/FLOW-02/STATE-03` |
 
-| 层级 | 职责 | 备注 |
-|------|------|------|
-| 前端 | 记一笔、流水列表、分析页 | OQ-01 默认 Web |
-| API | 流水 CRUD、分类建议、周期汇总 | 见 §5 |
-| 数据 | `transactions`、`categories`、`tags` | V1 单用户 `user_id` 占位 |
+## 功能契约
 
-## 3. 模块与菜单
+### FUNC-01 创建流水
 
-| 模块 | 菜单/页面 | 路由（示例） | 关联 FR |
-|------|-----------|--------------|---------|
-| M-01 | 记一笔 | `/add` | FR-001, FR-002, FR-006 |
-| M-01 | 流水列表 | `/transactions` | FR-001 |
-| M-02 | 分析视图 | `/analytics` | FR-004, FR-005 |
+- 输入：类型、金额、日期、可选备注。
+- 前置：用户已认证；金额和日期有效。
+- 处理：校验输入，在同一事务中写入流水并返回稳定 ID。
+- 输出：已创建流水；失败时返回字段级错误且不写入。
+- 交互：`INT-01` 提交；错误显示为 `STATE-01`。
+- 幂等：客户端重试携带幂等键，相同键不得创建重复流水。
 
-## 4. 功能详述：记一笔
+### FUNC-02 分类建议与修正
 
-| 项 | 说明 |
-|----|------|
-| 入口 | 首页「记一笔」→ `/add` |
-| 权限 | V1 单用户；无登录时本地单租户 |
-| 控件 | 类型（收入/支出）、金额（必填）、日期（默认今天）、备注；按钮：保存、取消 |
-| 业务逻辑 | 保存前校验金额；保存后请求分类/标签建议并展示；用户可改类目/标签再提交 |
-| 数据逻辑 | `POST /api/transactions` 写入 `transactions`；`category_id`、多对多 `transaction_tags` |
-| 异常 | 缺金额/不可解析 → 400 + 字段错误（FR-006 / AC-03） |
-| 日志 | 不记录备注明文到第三方；错误含 `request_id` |
-| 追溯 | FR-001, FR-002 · AC-01, AC-03 |
+- 输入：已创建流水及启用的分类规则。
+- 处理：按确定性规则生成建议，允许用户修正并持久化最终分类。
+- 输出：建议分类、最终分类和修改时间。
+- 交互：用户修正对应 `INT-02`，保存结果对应 `STATE-02`。
 
-### 4.1 UI 草图（低 fidelity）
+### FUNC-03 周期汇总
 
-```text
-+----------------------------------+
-| 记一笔                    [取消] |
-| 类型 ( ) 支出  ( ) 收入          |
-| 金额 [________] *                |
-| 日期 [2026-06-03]                |
-| 备注 [______________]            |
-| 建议类目 [餐饮 v]  标签 [#咖啡]   |
-|              [ 保存 ]            |
-+----------------------------------+
-```
+- 输入：用户、起止日期。
+- 处理：仅聚合 `BR-01` 定义的有效流水。
+- 输出：收入、支出和结余；无有效流水时返回空集合并显示 `STATE-03`。
 
-### 4.2 关键逻辑伪代码（保存流水）
+## API
 
-```text
-function saveTransaction(input):
-  if input.amount is missing or not parseable positive number:
-    return validationError("amount_required")   // FR-006, AC-03
-  txn = persist(type, amount, occurred_at, note)
-  suggestion = classifyEngine.suggest(txn)      // FR-002, rules first
-  return { transaction: txn, suggestion }
-```
+| ID | 方法与路径 | 输入 | 成功 | 失败 | 来源 |
+|---|---|---|---|---|---|
+| `API-01` | `POST /api/transactions` | 流水字段、幂等键 | `201` + 流水 | `400/401/409` | `FUNC-01` |
+| `API-02` | `PATCH /api/transactions/{id}/category` | 分类 ID | `200` + 最终分类 | `400/403/404` | `FUNC-02` |
+| `API-03` | `GET /api/analytics/summary` | 起止日期 | `200` + 汇总 | `400/401` | `FUNC-03` |
 
-## 5. 功能详述：流水列表（摘要）
+## 数据
 
-| 项 | 说明 |
-|----|------|
-| 入口 | `/transactions` |
-| 控件 | 列表按日期倒序；点击进入编辑（FR-001） |
-| API | `GET /api/transactions?from=&to=` |
-| 追溯 | FR-001 · AC-01 |
+| ID | 对象 | 必要字段 | 约束 |
+|---|---|---|---|
+| `DATA-01` | Transaction | id、user_id、type、amount、occurred_at、category_id、status | amount > 0；按 user_id 隔离 |
+| `DATA-02` | CategoryRule | id、user_id、pattern、category_id、enabled | 只使用启用规则 |
 
-## 6. 功能详述：分析视图（摘要）
+数据库迁移属于可评审草案，不在本规格中执行。
 
-| 项 | 说明 |
-|----|------|
-| 入口 | `/analytics` |
-| 控件 | 周期选择器；汇总卡片；类目饼图/表；建议区（规则模板） |
-| API | `GET /api/analytics/summary?period=` |
-| 业务逻辑 | 仅统计已确认流水；至少一条规则建议文案（FR-005） |
-| 追溯 | FR-004, FR-005 · AC-04 |
+## 异常与可观测性
 
-## 7. 接口与数据
+- 校验失败记录错误类型和请求追踪 ID，不记录金额、备注等敏感明文。
+- 分类规则不可用时允许用户手工选择，不阻塞流水创建。
+- 汇总失败不返回部分成功结果；记录可安全关联的追踪 ID。
 
-### 7.1 API
+## 追踪
 
-| API | 方法 | 请求要点 | 响应要点 | FR |
-|-----|------|----------|----------|-----|
-| `/api/transactions` | POST | type, amount, occurred_at, note? | 201 + transaction body | FR-001 |
-| `/api/transactions` | GET | from, to, page | 200 + items[] | FR-001 |
-| `/api/transactions/{id}/suggest` | GET | — | suggested category_id, tag_ids[] | FR-002 |
-| `/api/analytics/summary` | GET | period | totals, by_category[], suggestions[] | FR-004, FR-005 |
+| 上游 | 开发对象 | 测试 | 任务 |
+|---|---|---|---|
+| `FR-01/AC-01` | `MOD-01/FUNC-01/API-01/DATA-01` | `TC-01` | `TASK-01` |
+| `FR-02/AC-02` | `MOD-01/FUNC-02/API-02/DATA-02` | `TC-02` | `TASK-02` |
+| `FR-03/BR-01/AC-03` | `MOD-02/FUNC-03/API-03/DATA-01` | `TC-03` | `TASK-03` |
+| `PFLOW-01` | `FUNC-01 -> FUNC-02 -> FUNC-03` | `TC-01/TC-02/TC-03` | `TASK-01/TASK-02/TASK-03` |
 
-### 7.2 数据模型（核心）
+## 就绪结论
 
-| 表 | 关键字段 | 说明 |
-|----|----------|------|
-| transactions | id, type, amount, occurred_at, note, category_id, status | status: confirmed（V1 默认） |
-| categories | id, name, parent_id | 用户可维护 FR-008 |
-| tags | id, name | |
-| transaction_tags | transaction_id, tag_id | |
-
-### 7.3 数据库变更
-
-本回归用例 **无 DDL**；正式项目变更须按 `database-script-spec` 出草案，标记 DRAFT / NOT EXECUTED。
-
-## 8. AI / Agent 实施（V1）
-
-| 项 | 说明 |
-|----|------|
-| 产品形态 | 传统 + **规则型 AI 增强**（分类/建议），无 V1 Prompt 包 |
-| Agent 工作流 | N/A（无多 Agent 编排） |
-| 后续 V1.1 | 可增 LLM 分类；届时补 Prompt 包 + JSON Schema |
-
-## 9. 追溯矩阵
-
-| FR | 模块 | API/表 | TC |
-|----|------|--------|-----|
-| FR-001 | M-01 | POST/GET transactions | TC-001 |
-| FR-002 | M-01 | GET suggest | TC-002 |
-| FR-006 | M-01 | 校验层 | TC-003 |
-| FR-004 | M-02 | analytics/summary | TC-004 |
-| FR-005 | M-02 | suggestions[] | TC-005 |
-
-## 10. 风险与开放问题
-
-| ID | 问题 | Owner | 对开发说明影响 |
-|----|------|-------|----------------|
-| OQ-01 | 端形态 | 产品 | 默认 Web；原生 App 另立项 |
-| OQ-02 | 分类记忆 | 产品 | FR-003 可标 Optional |
-
-## 11. 下游交付（engineering-delivery）
-
-| 检查项 | 建议 |
-|--------|------|
-| 是否 AI 编码 | 是 → 须产出 `DailyBill-AI-Agent任务卡.md` + todolist 链 AIC |
-| 输入本说明 | 版本 v0.1 + [expected-test-cases.md](expected-test-cases.md) |
+三份上游版本一致，当前范围没有未处置产品或交互冲突；可进入开发。架构、安全和数据库变更仍需对应 Reviewer 审批。

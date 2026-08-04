@@ -1,24 +1,19 @@
-﻿# Production Evaluation Plan
+# Production Evaluation Plan
 
-This suite is intended to verify that `product-to-delivery-lifecycle-skills` behaves like a production workflow, not a lightweight prompt collection.
+This suite validates the stage-gated four-document product workflow and optional fifth-stage engineering delivery.
 
-## Required Behaviors
+## Required behaviors
 
-1. Classify every demand as `Traditional`, `AI-enhanced`, or `AI-core` before adding AI/Agent design.
-2. Let the user confirm or override the classification; when missing, mark it as pending and avoid irreversible AI-specific design.
-3. Use JTBD in requirement analysis: situation, motivation, expected progress, functional job, emotional job, social job.
-4. Support the full gated flow and shortcuts, but shortcuts must include assumptions and risk notes.
-5. Emit two document styles per stage when writing files: technical/machine-readable and natural-language guide.
-6. Include open questions and a confirmation checklist at every stage.
-7. Use the requested output folder or the relevant stage default folder by default and never overwrite existing files.
-8. Distinguish product AI/Agent capability from using AI coding agents during engineering delivery.
+1. Enforce confirmation gates for requirements specification, prototype, PRD, and D3 development specification.
+2. Route prototype-discovered business changes back to the requirements specification for reconfirmation.
+3. Respect artifact authority and never silently decide cross-source conflicts.
+4. Preserve stable IDs and source versions across the complete traceability chain.
+5. Permit only bounded, explicit shortcuts; mark them Draft or conditionally ready and state safe scope.
+6. Block only affected scope, use structured OQ items, and continue unaffected work.
+7. Keep product AI separate from AI coding-agent execution.
+8. Preserve version history, never overwrite files, and constrain merge paths to the project root.
+9. Create and use the fixed `docs/01-需求规格说明书/` through `docs/05-工程交付/` stage folders.
+10. Produce long artifacts in manifest-backed batches, then assemble and validate a new final version.
+11. Treat self-contained interactive HTML as the prototype primary artifact and Markdown as its guide and handoff.
 
-## Eval Files
-
-- `evals.json`: machine-readable acceptance cases.
-
-## How To Run Manually
-
-For each case in `evals.json`, invoke the named skill with the input text and inspect the output against every expected assertion. A case fails if any assertion is missing, contradicted, or only implied without explicit traceability.
-
-Recommended release gate: all cases pass before installing this skill suite as the production default.
+Run `evals/evals.json`, every `<skill>/evals/evals.json`, `scripts/validate_repository.py`, `scripts/test_deterministic_tools.py`, and Python compilation before release.

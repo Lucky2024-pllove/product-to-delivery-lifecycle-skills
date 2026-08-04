@@ -1,4 +1,4 @@
 interface:
-  display_name: "PRD to Dev Spec"
-  short_description: "PRD to dev specs and test cases"
-  default_prompt: "Use $prd-to-dev-spec to turn my baselined PRD into a development specification, test cases, and a development task confirmation checklist."
+  display_name: "Product Baselines to Dev Spec"
+  short_description: "Turn requirements, prototype and PRD into development specs"
+  default_prompt: "Use $prd-to-dev-spec to synthesize the baselined requirements specification, confirmed prototype, and baselined PRD into development specifications."

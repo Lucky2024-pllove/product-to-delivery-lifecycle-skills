@@ -18,7 +18,7 @@ For each menu/page/function, include:
 | Output | UI result, persisted data, event, file, notification |
 | Exceptions | Empty, invalid, duplicate, conflict, timeout, permission denied |
 | Logs/audit | Operation log, audit log, sensitive data exclusions |
-| Related PRD | FR/AC/BR/NFR |
+| Related product baselines | Requirements version + FR/AC/BR/NFR; prototype version + PAGE/FLOW/INT/STATE; PRD version/scope |
 
 ## Button Detail Table
 
