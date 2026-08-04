@@ -1,86 +1,38 @@
-# Acceptance Criteria And Test Cases
+# PRD Acceptance Coverage
 
-Use this reference when deciding what belongs in the PRD and what belongs in a separate test case document.
+Use this reference to select and freeze acceptance coverage for the release without creating a second
+requirements baseline.
 
-## Boundary
+## Source authority
 
-| Artifact | Belongs In | Purpose |
-|----------|------------|---------|
-| Acceptance criteria (AC) | PRD | Defines what "done" means for product review |
-| Given-When-Then | PRD | Makes main paths and key failures verifiable |
-| Acceptance checklist | PRD | Objective review checklist |
-| Full test cases (TC) | Separate test case document | QA execution, data setup, edge cases, regression |
-| Automation scripts | Test repository, not PRD | Engineering/QA automation |
-
-Default: include AC in PRD, not full TC.
-
-## AC Quality Rules
-
-Acceptance criteria should be:
-
-1. Observable by reviewer or tester.
-2. Linked to one or more FR items.
-3. Focused on outcome, not implementation internals.
-4. Cover main success and key failure paths.
-5. Avoid vague words unless quantified in NFR or metrics.
-
-## GWT Pattern
+The requirements specification owns stable `AC` wording. The confirmed prototype provides interaction
+evidence. The PRD records which `AC` items are in scope, their mapped interaction evidence, approved
+differences, and any release-specific review condition.
 
 ```text
-Given <precondition/context>
-When <user action/system event>
-Then <observable result>
+FR/BR/NFR -> AC -> PAGE/FLOW/INT/STATE -> PRD release scope
 ```
 
-Examples:
+Do not silently rewrite `AC` text in the PRD. If an acceptance outcome must change, return the affected
+scope to `requirements-specification`, preserve IDs where meaning remains stable, and require
+reconfirmation. Pure interaction evidence may be added without changing the requirement.
 
-```text
-AC-01: Given a user has entered a valid bill amount and date, When the user saves the bill, Then the bill shall appear in the bill list and be included in analysis totals.
-AC-03: Given the amount is empty, When the user clicks save, Then the system shall reject saving and show a message asking for amount.
-```
-
-## Derive Test Cases From AC
-
-Use this mapping:
-
-```text
-FR -> AC -> TC
-```
-
-Test cases add details not suitable for PRD:
-
-| Test Case Field | Meaning |
-|-----------------|---------|
-| TC ID | TC-001 |
-| Related AC/FR | Traceability |
-| Priority | P0/P1/P2 |
-| Preconditions | Environment, account, data |
-| Test data | Concrete values |
-| Steps | Executable QA steps |
-| Expected result | Specific expected result |
-| Type | Functional, boundary, compatibility, security, performance |
-
-## Test Case Template
+## Coverage table
 
 ```markdown
-# {项目名} 测试用例
-
-> **关联PRD**：{项目名}-产品需求文档-PRD.md
-
-| TC | 关联AC/FR | 优先级 | 类型 | 前置条件 | 测试数据 | 步骤 | 预期结果 |
-|----|-----------|--------|------|----------|----------|------|----------|
-| TC-001 | AC-01 / FR-001 | P0 | 功能 | ... | ... | 1. ... | ... |
+| AC | Source version | In release | Interaction evidence | Review condition | Difference record |
+|---|---|---|---|---|---|
+| AC-01 | RS-v1.0 | Yes | PAGE-01/FLOW-01/INT-01/STATE-01 | None | None |
 ```
 
-## Coverage Checklist
+Release checklists may combine several existing `AC` items for review convenience, but they do not get
+new `AC` IDs and do not replace the authoritative source. Full executable `TC` items belong to
+`prd-to-dev-spec`.
 
-- [ ] Main success paths
-- [ ] Required field validation
-- [ ] Permission denial
-- [ ] Data boundary values
-- [ ] Empty states
-- [ ] External system failures
-- [ ] State transitions
-- [ ] AI low-confidence / timeout / unsafe output when AI is used
-- [ ] NFR verification approach
-- [ ] Regression cases for edited or high-risk behavior
+## Checklist
+
+- [ ] Every in-scope Must requirement has authoritative AC coverage.
+- [ ] Every UI-dependent AC has confirmed interaction evidence or an explicit gap.
+- [ ] Deferred and out-of-scope AC items are visible.
+- [ ] Approved differences cite a change record and affected versions.
+- [ ] The PRD contains no invented passed-test evidence.

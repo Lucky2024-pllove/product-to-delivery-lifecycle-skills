@@ -11,5 +11,12 @@ Thumbs.db
 .idea/
 .vscode/
 
+# Python / test artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
 # Local tooling / indexing (not part of the published skill pack)
 .specstory/

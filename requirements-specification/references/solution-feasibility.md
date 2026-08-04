@@ -1,6 +1,6 @@
 # Solution Discovery And Feasibility
 
-Use this reference when the user proposes a solution, asks for an executable PRD, or the project has delivery risk.
+Use this reference when the user proposes a solution, asks for a confirmable requirements baseline, or the project has material feasibility risk.
 
 ## Principle
 
@@ -62,7 +62,7 @@ Use this decision form:
 
 ## MVP Scenario
 
-Before writing PRD scope, define the smallest closed-loop MVP scenario. It should prove value with the fewest necessary actors, data, rules, and screens.
+Before confirming the requirements scope, define the smallest closed-loop MVP scenario. It should prove value with the fewest necessary actors, capabilities, data semantics, and rules; leave screen structure to prototyping.
 
 Template:
 

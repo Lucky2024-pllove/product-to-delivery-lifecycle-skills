@@ -1,0 +1,46 @@
+name: Skill improvement request
+description: Propose a focused capability, workflow, template, evaluation, or documentation improvement.
+title: "[Enhancement] "
+body:
+  - type: dropdown
+    id: skill
+    attributes:
+      label: Target area
+      options:
+        - requirements-specification
+        - requirements-to-prd
+        - interactive-prototyping
+        - prd-to-dev-spec
+        - engineering-delivery
+        - shared repository contract
+        - repository governance and tooling
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or unmet outcome
+      description: Describe the user outcome before proposing a solution.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Example request and expected result
+      description: Use sanitized, non-confidential material.
+    validations:
+      required: true
+  - type: textarea
+    id: compatibility
+    attributes:
+      label: Contract and compatibility impact
+      description: Note affected profiles, IDs, files, Agent hosts, evals, or migration concerns.
+    validations:
+      required: true
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope check
+      options:
+        - label: The proposal does not require publishing confidential or unlicensed material.
+          required: true

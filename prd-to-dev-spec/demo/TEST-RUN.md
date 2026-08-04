@@ -1,20 +1,11 @@
 # 回归执行记录
 
-## 2026-06-03 · UC-DEMO-BILL-DEV-01
+## D3-DAILYBILL-01
 
 | 项 | 内容 |
-|----|------|
-| **目的** | 验证 `prd-to-dev-spec` 能否从 DailyBill PRD 摘录产出完整开发阶段包。 |
-| **输入** | [input-prd.md](input-prd.md) |
-| **产出** | [expected-dev-spec.md](expected-dev-spec.md) · [expected-test-cases.md](expected-test-cases.md) · [expected-task-confirmation.md](expected-task-confirmation.md) |
-| **CHECKLIST 结果** | 完整开发阶段包 FR/AC/TC 追溯一致（含 TC-002/005 覆盖 AC-02/05）；开发说明含 API/数据/伪代码/UI 草图；确认单含 AI 编码与 skills3 四件套勾选项 |
-| **待人工复核** | 金样仍为 DailyBill 轻量场景，非全量功能逐页展开 |
+|---|---|
+| 输入 | RS-v1.0 + PT-v1.0 + PRD 基线 |
+| 产出 | `expected-dev-spec.md`、`expected-test-cases.md`、`expected-task-confirmation.md` |
+| 检查 | 三份来源、FR/AC → UI → PRD → MOD/FUNC/API/DATA → TC/TASK 追踪、异常、NFR 和就绪状态 |
 
-## 如何追加新一次回归
-
-复制上一节表格块，改日期/用例ID/简述差异即可。
-
-
-## Production package regression
-
-- [ ] Regression checks include `04-development-guide.md`, `04-development-task-list.md`, `04-open-questions.md`, `04-test-cases.md`, and `04-development-confirmation.md`.
+负向回归：缺少需求规格或原型时不得标记 D3 可开发；来源冲突不得在技术设计中静默裁决。

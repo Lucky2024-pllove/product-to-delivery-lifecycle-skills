@@ -50,7 +50,7 @@ Each functional atom must include a clear **Input -> Process -> Output** chain:
 2. Split when trigger, permission, data source, or acceptance standard differs.
 3. Do not split CRUD mechanically unless each action has different business value or rule.
 4. Keep AI inference, user correction, human review, and audit logging as separate atoms when they can fail independently.
-5. Mark atoms as `Must`, `Should`, `Could`, or `Won't` before writing PRD scope.
+5. Mark atoms with a business priority before confirming the candidate MVP boundary; the PRD stage owns final release priority.
 
 ## Functional Atom Table
 
@@ -97,7 +97,7 @@ Keep a lightweight chain:
 Goal -> FA -> FR -> AC -> optional TC
 ```
 
-Use this table in the PRD when the project is complex:
+Use this table in the requirements specification or its traceability attachment when the project is complex. Treat `FA` as a shaping ID; formal downstream traceability starts from stable `GOAL/NEED/FR/BR/NFR/PFLOW/AC` IDs.
 
 ```markdown
 | 业务目标 | 功能原子 | FR | AC |

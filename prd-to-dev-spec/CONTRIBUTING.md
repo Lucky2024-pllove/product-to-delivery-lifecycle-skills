@@ -1,6 +1,6 @@
 # Contributing to prd-to-dev-spec
 
-感谢关注本技能。本仓库为 **Agent Skill**（`SKILL.md` + `references/` + `demo/`），产出为 Markdown 开发说明、测试用例与确认单，不含可执行应用代码。
+感谢关注本技能。本目录是仓库中的独立 **Agent Skill**，包含 `SKILL.md`、英文镜像、参考资料、评测、脚本、demo 与宿主元数据。它按 D1/D2/D3 和当前请求产出开发规格证据，不强制固定文件套装，也不含可执行应用代码。
 
 ## 适合贡献的内容
 
@@ -24,8 +24,8 @@
 
 ## 风格约定
 
-- `SKILL.md` frontmatter 保持英文；正文与交付物语言跟随用户请求。
-- 保持 `FA → FR → AC → 模块/API/TC/任务` 追溯链表述一致。
+- `SKILL.md` frontmatter 只保留 `name` 与 `description`；`name` 必须等于目录名，`description` 可中英双语并同时说明触发条件与能力边界。
+- 保持 `FR/BR/NFR/AC → PAGE/FLOW/INT/STATE → PRD版本/范围 → MOD/FUNC/API/DATA/TC/TASK` 追溯；不得为不存在的上游文档制造 ID。
 - Mermaid 遵循 [references/mermaid-compatibility.md](references/mermaid-compatibility.md)。
 
 ## 许可证

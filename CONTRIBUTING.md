@@ -1,6 +1,6 @@
 # Contributing
 
-本仓库是一个生产级 Skill monorepo，包含四个可独立挂载、也可串联使用的 Agent Skill。欢迎通过 Issue / PR 改进流程、模板、评测和文档。
+本仓库是一个生产级 Skill monorepo，包含四个阶段 Skill 和一个可选工程交付 Skill。欢迎通过 Issue / PR 改进流程、模板、评测和文档。
 
 贡献者名单见 [CONTRIBUTORS.md](CONTRIBUTORS.md)。
 
@@ -8,9 +8,10 @@
 
 | 子目录 | 技能 | 何时修改 |
 |---|---|---|
-| [requirements-to-prd/](requirements-to-prd/) | 需求输入 -> 需求分析 / PRD | 需求拆解、JTBD、AI/Agent 分类、PRD 结构、验收标准 |
-| [interactive-prototyping/](interactive-prototyping/) | 产品输入 -> 交互式原型 | HTML 原型、Figma-ready 规格、低保真线框、原型确认清单、原型反馈修订 |
-| [prd-to-dev-spec/](prd-to-dev-spec/) | PRD / 原型 -> 开发说明 / 任务 / 测试用例 | 研发交接、接口/数据/状态设计、测试用例、开发确认单 |
+| [requirements-specification/](requirements-specification/) | 原始需求 -> 需求规格说明书 | 需求分析、拆解、规则、NFR、验收与确认 |
+| [interactive-prototyping/](interactive-prototyping/) | 已确认需求规格 -> 交互式原型 | HTML/Figma、线框、原型确认和 PRD 交接 |
+| [requirements-to-prd/](requirements-to-prd/) | 需求规格 + 原型 -> PRD | 版本范围、优先级、综合决策和追踪 |
+| [prd-to-dev-spec/](prd-to-dev-spec/) | 需求规格 + 原型 + PRD -> 开发规格 | 接口、数据、状态、测试和任务 |
 | [engineering-delivery/](engineering-delivery/) | 已确认材料 -> 工程交付执行 | 分工、todolist、DoD、质量门禁、发布/回滚、AI 编码任务卡 |
 
 跨技能的生产流程规则见 [PRODUCTION-WORKFLOW.md](PRODUCTION-WORKFLOW.md)。技能专属规则以对应子目录的 `SKILL.md` 和 `references/` 为准。
@@ -31,19 +32,23 @@
 evals/evals.json
 ```
 
-`interactive-prototyping` 专项评测：
+各技能专项评测：
 
 ```text
+requirements-to-prd/evals/evals.json
 interactive-prototyping/evals/evals.json
+prd-to-dev-spec/evals/evals.json
+engineering-delivery/evals/evals.json
 ```
 
-推荐回归顺序：
+按改动范围运行专项 eval；共享契约、ID、目录、交接或能力边界变化时，再运行根级跨技能 eval。标准产品场景必须按阶段门禁回归，授权快捷场景单独验证降级状态。
 
-```text
-requirements-to-prd
--> interactive-prototyping
--> prd-to-dev-spec
--> engineering-delivery
+提交前至少运行：
+
+```bash
+python scripts/validate_repository.py
+python scripts/test_deterministic_tools.py
+python -m py_compile scripts/validate_repository.py scripts/test_deterministic_tools.py requirements-specification/scripts/merge_markdown_parts.py requirements-specification/scripts/prepare_artifact_workspace.py requirements-to-prd/scripts/merge_markdown_parts.py requirements-to-prd/scripts/prepare_artifact_workspace.py interactive-prototyping/scripts/merge_markdown_parts.py interactive-prototyping/scripts/prepare_artifact_workspace.py interactive-prototyping/scripts/assemble_html_prototype.py interactive-prototyping/scripts/validate_prototype.py prd-to-dev-spec/scripts/merge_markdown_parts.py prd-to-dev-spec/scripts/prepare_artifact_workspace.py engineering-delivery/scripts/merge_markdown_parts.py engineering-delivery/scripts/prepare_artifact_workspace.py
 ```
 
 按 `skill-creator` 的完整标准，静态结构检查通过不等于生产验收完成。生产发布前应运行 eval、保存输出、生成 reviewer 页面，并由用户 review 结果。
@@ -57,6 +62,8 @@ requirements-to-prd
 - [PRODUCTION-WORKFLOW.md](PRODUCTION-WORKFLOW.md)
 - 根级 `evals/evals.json`
 - 对应子技能的 `SKILL.md`、`references/`、`evals/`
+
+如果改变稳定 ID 的归属或命名，还要同步更新五份共享 `references/production-pipeline-rules.md`、五份共享 `references/artifact-output-rules.md`、中英文 Skill/README、demo 金样和追踪示例。
 
 ## 许可证
 

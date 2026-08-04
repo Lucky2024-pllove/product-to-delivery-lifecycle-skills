@@ -1,0 +1,52 @@
+name: Skill behavior defect
+description: Report reproducible behavior that conflicts with a skill contract or documented expectation.
+title: "[Bug] "
+body:
+  - type: dropdown
+    id: skill
+    attributes:
+      label: Affected skill
+      options:
+        - requirements-specification
+        - requirements-to-prd
+        - interactive-prototyping
+        - prd-to-dev-spec
+        - engineering-delivery
+        - shared repository contract
+    validations:
+      required: true
+  - type: input
+    id: profile
+    attributes:
+      label: Delivery profile and Agent/runtime
+      description: For example, P3 in Codex or L3 in another Agent host.
+    validations:
+      required: true
+  - type: textarea
+    id: input
+    attributes:
+      label: Minimal sanitized input
+      description: Remove credentials, personal data, customer data, and internal URLs.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior and evidence
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety check
+      options:
+        - label: I removed secrets, personal data, customer data, and internal-only material.
+          required: true
+        - label: This is not a security vulnerability or exposed credential.
+          required: true

@@ -1,33 +1,7 @@
 # interactive-prototyping
 
-Generate interactive product prototypes from raw requirements, requirement analysis documents, PRDs, meeting notes, existing prototype feedback, or workflow descriptions.
+Create clickable, verifiable interaction prototypes from a confirmed requirements specification and deliver a confirmed handoff for PRD synthesis.
 
-This skill validates workflows, page structure, states, permissions, exceptions, and interaction details before PRD finalization, after PRD review, or before development handoff.
+Use `L1 Wireframe`, `L2 Interactive`, or `L3 High fidelity`. Raw unconfirmed input may only produce an exploratory Draft. Preserve requirement IDs, add `PAGE/FLOW/CMP/INT/STATE`, and mark readiness for PRD synthesis.
 
-## Supported output formats
-
-- HTML prototype: default portable clickable format.
-- Figma prototype: use Figma tooling when available and explicitly requested.
-- Figma-ready specification: fallback when Figma is requested but tooling is unavailable.
-- Markdown / Mermaid wireframe: low-fidelity validation fallback.
-- Prototype revision notes: when the input is existing prototype feedback.
-
-## Required companion outputs
-
-- Prototype guide for non-technical reviewers.
-- Open questions with owner, impact, and blocker status.
-- Prototype confirmation checklist.
-- Clear source and confirmation status.
-
-## Production rule
-
-If source material is not confirmed, mark the prototype as draft and list assumptions and risks. Do not add AI UI unless AI/Agent scope is confirmed.
-## Frontend style rules
-
-- Do not use blue, purple, or adjacent hues as the dominant palette, large background, card fill, or main navigation color.
-- A small amount of low-saturation blue may be used as an accent for focus, links, status, or local emphasis.
-- Do not use large gradient backgrounds.
-- Do not use `border-left` as a layout or emphasis style.
-- Use whitespace deliberately and keep hierarchy clear.
-- Support light and dark theme switching for HTML prototypes and design specifications.
-- Use `3px` border radius for standard UI surfaces.
+Route business-definition changes to `requirements-specification`; hand a confirmed prototype to `requirements-to-prd`. Use `docs/02-交互原型/` by default. Assemble the self-contained interactive HTML primary artifact from blueprint-backed fragments, keep guide and handoff documents in Markdown, and validate with `scripts/validate_prototype.py` plus browser smoke evidence.

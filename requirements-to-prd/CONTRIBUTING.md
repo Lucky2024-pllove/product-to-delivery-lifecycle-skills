@@ -1,11 +1,11 @@
 # Contributing to requirements-to-prd
 
-感谢关注本技能。本仓库为 **Agent Skill**（`SKILL.md` + 参考资料 + demo），不含可执行应用代码。
+感谢关注本技能。本目录是仓库中的独立 **Agent Skill**，包含 `SKILL.md`、英文镜像、参考资料、评测、脚本、demo 与宿主元数据，不含可执行应用代码。
 
 ## 适合贡献的内容
 
 - `SKILL.md` 模板、自检清单、工作流说明的改进
-- `references/` 中方法论文档的修订
+- `references/` 中 PRD 综合、验收、AI 契约和图表规则的修订
 - `demo/` 金样与回归记录的更新
 - `README.md` / `README.en.md` 的安装、示例提示、安全说明
 
@@ -23,7 +23,8 @@
 
 ## 风格约定
 
-- 主技能元数据（`SKILL.md` frontmatter 的 `name` / `description`）保持英文，便于跨 Agent 发现。
+- `SKILL.md` frontmatter 只保留 `name` 与 `description`；`name` 必须等于目录名，`description` 可中英双语并同时说明触发条件与能力边界。
+- 保留需求规格的 `PFLOW-{nn}` 和原型的 `FLOW-{nn}`；PRD 不重新编号上游 ID。
 - 正文与用户可见交付物默认支持中文；用户明确要求英文时以英文为准。
 - Mermaid 遵循 [references/mermaid-compatibility.md](references/mermaid-compatibility.md)。
 

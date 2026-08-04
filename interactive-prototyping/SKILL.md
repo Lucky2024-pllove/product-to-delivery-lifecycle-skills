@@ -1,200 +1,191 @@
-﻿---
+---
 name: interactive-prototyping
-description: >-
-  Generate interactive product prototypes from product inputs such as raw requirements, confirmed
-  requirement analysis documents, PRDs, meeting notes, workflow descriptions, or existing prototype
-  feedback. Use this skill whenever the user asks for an interactive prototype, clickable HTML demo,
-  product mockup, page flow, workflow validation, screen-state design, or wants to validate product
-  interaction before PRD, after PRD, or before development. It produces the prototype plus a
-  natural-language prototype guide, open questions, and a prototype confirmation checklist.
+description: 根据已确认的需求规格说明书生成可点击、可评审、可验证的交互原型与交互规格，并输出供 PRD 综合使用的确认交接。适用于页面流程、线框、可点击 Demo、高保真原型、交互验证或修订既有原型；原始需求只能用于明确标记的探索性草案。负责信息架构、页面、流程、状态和交互反馈，不负责改变业务需求、编写 PRD、生产代码、后端、数据库、正式测试、部署或发布。
 ---
 
-# Interactive Prototyping
+# 交互原型
 
-# Production Addendum
+把已确认的需求规格转换为可操作、可评审、可追踪的界面和流程证据，并形成供 PRD 综合的交互基线。输出不是静态 Mock，也不是生产实现；可执行 HTML 仅是原型载体。
 
-Before generating a prototype, read and follow [references/production-pipeline-rules.md](references/production-pipeline-rules.md). These production rules override older default behavior when they conflict.
+## 必须遵循
 
-Key production requirements:
+1. 开始前读取 `references/production-pipeline-rules.md` 和 `references/artifact-output-rules.md`，确认需求规格版本、原型目标、档位和交接门禁。
+2. 生成 HTML 时读取 `references/prototype-build-rules.md`；选择 L3 时读取 `references/high-fidelity-quality-gate.md`；制作交互交接说明时读取 `references/interaction-handoff-template.md`。
+3. 标准原型基线使用已确认的需求规格说明书；输入未经确认时只能生成 `Draft`，列出假设、风险和待确认项，且不得标记为可进入 PRD。
+4. 只把页面、流程、状态、权限、字段语义和交互反馈定义到开发可理解的程度；不设计生产代码、后端接口、数据库、正式测试用例或部署方案。
+5. AI/Agent 范围未经确认时，不添加 AI 界面或 AI 专属流程。
+6. 使用 `L1 线框`、`L2 交互`、`L3 高保真` 标记保真度；未通过 L3 门槛时不得标记为高保真。
 
-1. Accept multiple product inputs: raw requirement, confirmed requirement analysis, PRD, meeting note, workflow description, existing prototype, or stakeholder feedback.
-2. Prefer confirmed requirement analysis or confirmed PRD as input when available, because prototype decisions should trace to reviewed product intent.
-3. If shortcutting from raw or unconfirmed input, mark the prototype as a draft and list assumptions, risks, and missing confirmations.
-4. The prototype validates workflow, information architecture, page responsibilities, states, and interaction logic; it is not the PRD and not production implementation.
-5. Support multiple prototype formats. HTML is the default portable interactive format; Figma is supported when Figma tooling is available; Figma-ready specifications and Markdown/Mermaid wireframes are valid fallbacks.
-6. Also produce a natural-language prototype guide, prototype open questions, and a prototype confirmation checklist.
-7. Add AI/Agent UI only when AI/Agent classification is AI-enhanced or AI-core and the user has confirmed or accepted that classification.
-8. Do not default AI/Agent UI to a standalone primary menu. When AI supports business workflows, place it as a global or module-level right-side collapsible contextual assistant, detail-panel assistant, or inline AI action. Use a standalone AI menu only when AI/Agent is itself the primary product surface.
-9. For every primary operation in the MVP path, provide the corresponding interaction surface such as a create/edit form, detail page, drawer, modal, confirmation dialog, permission-denied state, success/error feedback, or pending-approval state.
-10. HTML prototypes must be genuinely interactive, not static mockups. Before handoff, verify that scripts load without syntax/runtime errors and smoke-test representative navigation, drawer/modal opening, form actions, state changes, role/theme changes, AI assistant expand/collapse, and success/error feedback. If a check cannot be run, state that explicitly in the guide.
-11. Use the user-specified output folder or `Prototype/`; never overwrite existing files.
+## 作业流程
 
-## Purpose
+### 1. 确认任务与交付档位
 
-Create an interactive prototype that helps stakeholders validate product flow before PRD finalization, after PRD review, or before development handoff.
+1. 读取已确认的需求规格说明书、产品流程、角色权限、会议结论、现有原型或反馈。
+2. 记录来源与确认状态、目标用户、核心任务、完成信号、页面范围、目标终端和输出目录。
+3. 从输入中识别是否存在阶段依赖、跨角色交接、审核发布、状态门禁、产物传递或明确的端到端目标；仅在证据支持时采用流程化操作链，不因“做原型”而默认强制串联。
+4. 只覆盖产品实际范围内的桌面端、平板或移动端，不因 L3 自动扩展终端范围。
+5. 合并确定保真度和原型格式：
 
-Valid input paths:
+| 档位 | 目标 | 常用格式 |
+|---|---|---|
+| `L1 线框` | 验证信息架构和页面范围 | Markdown/Mermaid、低保真 Figma 或 Figma-ready 规格 |
+| `L2 交互` | 验证流程、状态和反馈 | 自包含 HTML 或 Figma |
+| `L3 高保真` | 验证目标体验并指导交互实现开工 | 高保真 HTML 或 Figma |
+
+档位和格式不是强绑定；用户明确指定时以用户选择为准。
+
+**输出：** 原型范围、来源状态、目标终端、交付档位、流程化适配结论、假设和开放问题。
+
+### 2. 控制提问质量与频率
+
+| 级别 | 判定 | 处理方式 |
+|---|---|---|
+| 阻塞型 | 影响范围、核心流程、角色权限、关键字段、危险操作或交互结构 | 制作受影响部分前提问 |
+| 重要但可逆 | 影响局部页面、格式或保真度，但采用默认值后仍可调整 | 每阶段集中询问一次，每批最多 3 个；继续无关工作 |
+| 低风险 | 文案、非关键布局、示例数据等可安全假设的细节 | 采用合理默认值并记录假设 |
+
+每个重要问题说明决策事项、原因、2–3 个互斥选项、推荐方案、未回答时的默认值和影响。不得重复询问已回答的信息。使用 `OQ-{nn}` 记录负责人、影响、阻塞状态、推荐方案和默认假设。
+
+保真度或格式未指定且会影响交付时，采用以下默认判断：
+
+1. 已确认需求规格且明确要求高保真或需要完整体验验证时，推荐 L3。
+2. 已确认需求规格但主要目标是验证流程和状态时，推荐 L2。
+3. 原始且未经确认的需求只做探索性 L1/L2 草案，不作为标准流程基线。
+4. 仅验证信息架构或快速讨论时，推荐 L1。
+5. 用户未回答时采用推荐组合，并记录为假设。
+
+### 3. 设计可追踪的交互模型
+
+1. 建立页面清单、导航关系、核心任务和必要分支。
+2. 为关键页面定义入口、操作、反馈、退出、权限和与任务相关的界面状态。
+3. 按复杂度为关键对象使用稳定 ID：`PAGE-{nn}`、`FLOW-{nn}`、`CMP-{nn}`、`INT-{nn}`、`STATE-{nn}`、`OQ-{nn}`；简单 L1 不强制为每个组件建 ID。
+4. 覆盖与当前范围相关的正常、加载、空数据、提交中、成功、错误、无权限、边界和危险操作确认状态，不为无关状态制作占位页面。
+5. 定义组件行为、字段显示、输入校验、默认值、错误文案和状态转换，只描述界面所需的数据语义。
+6. 建立存在上游标识时的“需求/验收标准 → PAGE → FLOW/INT → STATE”追踪；上游没有稳定 ID 时追踪到引用原文或本地来源 ID。
+
+#### 按输入判定流程化操作链
+
+当输入表明存在真实的前后依赖时，将业务流程转译为原型操作链；判断依据包括阶段顺序、角色交接、状态门禁、审核发布、产物传递和端到端完成目标，不使用固定阶段数量作为唯一标准。
+
+适用时，为每个关键阶段定义：
+
+- 入口和当前角色；
+- 前置条件与可操作权限；
+- 主要操作及提交反馈；
+- 阶段输出、状态变化和上下文继承；
+- 下一阶段或下一角色交接；
+- 异常、退回、重试和完成信号。
+
+如果输入描述的是独立查询、配置维护、并列工作台或无前后依赖的功能，不强行设计为线性向导。允许新用户沿主路径连续完成任务，同时为获授权的熟练用户保留待办、搜索或直接入口。缺少角色、门禁或状态依据时标记为 `OQ-{nn}`，不得补写为业务事实。
+
+**输出：** 页面地图、关键流程、组件/状态矩阵、流程化适配结果和追踪关系。
+
+HTML 原型在实现前建立 Blueprint 和分片队列，按相关页面组或核心流程分批生成。Blueprint 必须记录页面、流程、重要组件、交互、状态、来源需求 ID、目标终端和样式来源；不要从既有 Demo 复制业务代码或整份 CSS。
+
+### 4. 制作原型
+
+1. 使用已确认的档位和格式；未指定但需要可点击原型时，默认使用便于本地运行和评审的自包含 HTML，并将其作为正式主产物。
+2. 关键按钮、导航、表单、弹窗和状态切换必须可操作，不得用无响应控件冒充交互。
+3. 使用贴近业务但不含敏感信息的示例内容，不得暗示真实后端已经实现。
+4. 保持页面层级、组件状态、反馈文案和行为一致，并遵守“前端样式规范”。
+5. 流程化操作链适用时，使上一步操作真实推进原型状态并开放下一步；继承项目、资料、权限、版本等既有上下文，明确当前任务、阻塞原因和完成信号，避免依赖额外培训材料解释主路径。
+6. L3 按 `references/high-fidelity-quality-gate.md` 完成视觉、内容、交互、状态、目标终端和一致性设计。
+7. HTML 分批实现时使用 `assets/prototype-shell.html`、页面/状态片段、CSS、JavaScript 和 `_prototype-manifest.json`，再通过 `scripts/assemble_html_prototype.py` 组装为单一文件；不得用 Markdown 合并器拼接 HTML。
+8. HTML 仅作为原型载体，不承诺生产级安全、性能、兼容性、工程架构或可直接上线。
+
+### 5. 验证原型
+
+1. 逐条走查核心任务和重要异常分支，检查入口、返回、提交、取消、校验、权限和成功/错误反馈。
+2. 流程化操作链适用时，从业务入口连续走到完成信号，检查页面断点、死路、上下文丢失、越级操作和需要用户猜测下一步的问题；不适用时验证代表性任务，不强求端到端步骤条。
+3. 检查与上游需求规格说明书、验收标准和声明保真度的一致性。
+4. 只验证目标范围内的终端；桌面专用产品不得因 L3 被强制增加移动端。
+5. 对 HTML 原型运行 `scripts/validate_prototype.py`；L3 使用 `--strict` 并传入实际目标终端。对非 HTML 原型执行同等人工检查。
+6. 能运行时实际启动并完成代表性交互冒烟；使用可用浏览器自动化检查控制台、资源加载、导航、表单、弹窗、状态切换、键盘焦点、文本适配、遮挡和空白渲染，并按实际目标终端保留截图证据。不能运行时说明限制，不得把计划检查写成已通过。
+7. 对照交接文档检查 `FR/AC → PAGE/FLOW/INT/STATE` 与 HTML 中可识别节点的覆盖关系。
+8. 只输出原型验证记录，不生成正式测试用例或完整测试方案。
+
+### 6. 交付、版本差异与开工判断
+
+1. 按 `references/interaction-handoff-template.md` 交付所选档位需要的原型与说明；开放问题、确认清单和交接说明可按复杂度内嵌或分文件，不强制固定文档套装。
+2. 修订既有原型时记录修改来源、已修改项、未修改项、受影响 ID、PRD 就绪影响以及是否需要回写需求规格说明书。
+3. 标记 PRD 交接状态：
+   - `可进入 PRD`：需求规格和原型均已确认，交互层没有未处置阻塞项。
+   - `有条件进入 PRD`：阻塞项已有负责人和隔离方案，未受影响部分可以综合。
+   - `不可进入 PRD`：来源、核心流程、权限或关键字段仍有未解决冲突。
+4. 请用户确认范围、核心任务、关键状态、字段校验、权限、目标终端、文案和交互行为。
+5. 产品定义调整交回 `requirements-specification` 修订并重新确认；标准下一步是 `requirements-to-prd`，交付需求与交互 ID 映射、原型版本、开放问题和确认状态。
+
+**完成标准：** 产物达到声明保真度，关键任务可操作，主要交互无惰性控件；适用的操作链能够连续完成且上下文不丢失；规则与变更可追踪，限制和未决事项透明。
+
+## 前端样式规范
+
+1. 禁止把蓝色、紫色及相近色作为主色、大面积背景、主要卡片填充或主导航颜色。
+2. 允许少量低饱和蓝色作为焦点、链接、状态或局部强调。
+3. 禁止大面积渐变色背景。
+4. 禁止使用 `border-left` 作为布局或强调样式。
+5. 使用留白保持层级清楚，避免信息和装饰过度拥挤。
+6. HTML 原型和设计规格应支持亮/暗主题切换。
+7. 所有常规圆角统一使用 `3px`。
+8. 优先使用克制的中性色和可读对比度，避免蓝紫渐变和喧宾夺主的装饰。
+
+用户要求与这些规则冲突时，说明冲突并在应用前请求确认。
+
+## 默认交付文件
+
+按档位和用户目标选择，不强制全部输出：
 
 ```text
-Raw requirement -> prototype draft -> confirmation -> requirement analysis / PRD
-Confirmed requirement analysis -> prototype -> confirmation -> PRD
-Confirmed PRD -> prototype -> interaction confirmation -> development specification
-Existing prototype or feedback -> revised prototype -> confirmation
+02-interactive-prototype-v<version>.html
+02-prototype-guide-v<version>.md
+02-interaction-handoff-v<version>.md
+02-prototype-validation-v<version>.md
+02-prototype-open-questions-v<version>.md
+02-prototype-confirmation-v<version>.md
 ```
 
-When input is not confirmed, clearly mark missing analysis assumptions and open questions.
+根据所选格式调整扩展名。主原型必须保留足够的来源、假设、开放问题、验证和确认信息；内容较多或受众不同时再拆分文件。
 
-## Operating rules
+## 输出规则
 
-1. Treat the prototype as a validation artifact, not the final PRD or production code.
-2. Choose the prototype format from the user request and available tools: self-contained HTML by default, Figma when tooling is available, Figma-ready specification when Figma tooling is unavailable, or Markdown/Mermaid for low-fidelity validation.
-3. Include realistic but non-sensitive sample data.
-4. Cover MVP main path first; do not build a landing page unless requested.
-5. Derive page structure from the strongest available source: confirmed PRD, confirmed requirement analysis, then raw requirement.
-6. If the source is not confirmed, include assumptions and prototype-specific open questions.
-7. Include visible states: empty, loading where relevant, error, permission denied, success, pending confirmation, and edge cases when important.
-8. If the product is Traditional, do not add AI UI just because modern products often have AI. Add AI/Agent UI only when the AI/Agent classification is confirmed as AI-enhanced or AI-core.
-9. Place AI/Agent UI according to business ownership: use a global right-side collapsible assistant for cross-page support, a module-level right-side assistant for page-specific support, detail-panel assistants for object-specific support, and inline AI actions for narrow tasks such as summarize, draft, classify, explain, or search similar cases. Avoid a standalone AI primary menu unless AI/Agent is the main product surface.
-10. For each primary operation button in the MVP path, design enough interaction depth to validate the workflow. Include the relevant create/edit form, detail view, drawer, modal, confirmation step, validation error, permission-denied state, success/error feedback, and pending confirmation or approval state where applicable. Do not leave important actions as decorative buttons only.
-11. Treat clickable HTML as executable software: use robust event binding, avoid fragile inline handlers when possible, and verify that every primary button has a working target behavior.
-12. Generate companion documents: prototype guide, prototype confirmation checklist, and prototype open questions.
-13. Write to the user-specified folder, otherwise `Prototype/`. Never overwrite existing files.
+- 使用用户指定目录；未指定时先运行 `scripts/prepare_artifact_workspace.py --root <项目根目录> --stage interactive-prototyping --version <版本>`，使用 `docs/02-交互原型/`，过程文件放入其版本化 `shaping/`。
+- 缺失信息标记为 `[待确认]` 并集中记录，不得补写为事实。
+- 默认不覆盖既有文件，使用版本号或时间戳保留历史；用户明确要求覆盖指定版本时，先确认精确目标并仅覆盖该范围。
+- 未获确认的原型和文档标记为 `Draft`。
+- 文档过长时先写分段文件，再使用 `scripts/merge_markdown_parts.py --root <项目根目录> --output <输出文件> <分段文件...>` 合并。
 
+## 资源导航
 
-## Frontend style rules
-
-Apply these rules to generated HTML prototypes, Figma-ready specifications, and visual design notes:
-
-1. Do not use blue, purple, or adjacent hues as the dominant palette, large surface color, major background, large card fill, or main navigation color.
-2. Use only a small amount of low-saturation blue as an accent for focus, links, status indicators, or one-off highlights when it improves usability.
-3. Do not use large gradient backgrounds. Keep backgrounds quiet, mostly solid, and suitable for product review.
-4. Do not use `border-left` as a layout or emphasis pattern.
-5. Reflect whitespace as a design material: leave deliberate breathing room, avoid dense decorative panels, and keep hierarchy clear.
-6. Support light and dark theme switching when generating HTML prototypes or specifying design behavior.
-7. Use `3px` border radius for cards, buttons, inputs, tables, modals, and other rounded UI surfaces unless the source product explicitly requires otherwise.
-8. Favor neutral, restrained palettes with accessible contrast. Avoid purple-blue gradients and visually loud decorative styling.
-
-When the user asks for visual style that conflicts with these rules, call out the conflict and ask for confirmation before applying it.
-## Intake
-
-Extract:
-
-| Item | Output |
+| 任务 | 资源 |
 |---|---|
-| Source type | Raw requirement / confirmed analysis / confirmed PRD / meeting note / existing prototype / feedback |
-| Confirmation status | Confirmed / pending / shortcut / conflicting |
-| Target users | Roles and permissions |
-| MVP main path | User goal and completion signal |
-| Pages | Required pages and page responsibilities |
-| Data | Sample data and sensitive fields |
-| Interaction depth | Static page flow / clickable demo / stateful HTML prototype / Figma prototype / Figma-ready specification / Markdown-Mermaid wireframe |
-| AI/Agent classification | Traditional / AI-enhanced / AI-core / pending |
-| Output folder | User-specified or `Prototype/` |
+| 阶段门禁、AI 分类和交接 | `references/production-pipeline-rules.md` |
+| 产物目录与分批生成 | `references/artifact-output-rules.md` |
+| HTML Blueprint、组装和验证 | `references/prototype-build-rules.md` |
+| L1/L2/L3 与高保真质量门槛 | `references/high-fidelity-quality-gate.md` |
+| ID、交互交接和版本差异模板 | `references/interaction-handoff-template.md` |
+| HTML 原型规则校验 | `scripts/validate_prototype.py` |
+| HTML 原型组装 | `scripts/assemble_html_prototype.py` |
+| 目录初始化 | `scripts/prepare_artifact_workspace.py` |
+| Markdown 分段合并 | `scripts/merge_markdown_parts.py` |
 
-## Prototype formats
+## 能力边界
 
-Use this selection rule:
+**可以完成：** 页面结构、任务流程、组件行为、权限、字段校验、界面状态、线框、可点击 Demo、高保真验证原型、Figma-ready 规格和交互交接说明。
 
-| Requested or best-fit format | Output rule |
-|---|---|
-| HTML prototype | Create a self-contained `.html` file with clickable flows and state simulation. This is the default when the user does not specify a design tool. |
-| Figma prototype | If Figma tooling is available and the user asks for Figma, use the available Figma tools to create or update the prototype. |
-| Figma-ready specification | If the user asks for Figma but no Figma tool is available, output a detailed specification covering pages, frames, components, variants, states, interactions, naming, layout guidance, and handoff notes. |
-| Markdown / Mermaid wireframe | Use for early low-fidelity validation, workflow maps, page-state tables, or when a clickable prototype is not required. |
-| Existing prototype revision | Use HTML/Figma/screenshots/feedback as input and output revision notes plus updated prototype artifacts or specifications. |
+**不能完成：** 代替产品负责人确认范围或业务规则；把未确认原型作为正式基线；编写生产应用代码；设计或实现后端、数据库、正式测试用例、部署和发布。
 
-## Prototype output
+**停止或定向协作：** 核心任务、权限、主流程或关键字段冲突时停止受影响部分并请求确认；业务范围、规则或验收变化交回 `requirements-specification`；原型确认后交给 `requirements-to-prd` 综合 PRD。
 
-Default files:
+## 自检
 
-```text
-02-interactive-prototype.html
-02-prototype-guide.md
-02-prototype-confirmation.md
-02-prototype-open-questions.md
-```
-
-Any prototype format should define:
-
-1. Page inventory and navigation.
-2. Main workflow and completion signal.
-3. Key interactions, states, and transitions.
-4. Role/permission differences.
-5. Empty, error, permission denied, success, and pending-confirmation states where relevant.
-6. Sample data and sensitive-data exclusions.
-7. AI/Agent UI only when classification requires it.
-
-The HTML prototype, when generated, should include:
-
-1. Main navigation.
-2. Core pages from the strongest available source.
-3. MVP main flow.
-4. Clickable interactions for core actions.
-5. Detail panel or modal for important objects.
-6. State changes for key actions.
-7. Role/permission simulation when relevant.
-8. Confirmation dialogs for risky actions.
-9. Interaction surfaces for primary operations, including create/edit forms, detail pages or drawers, validation, permission-denied, success/error, and pending-confirmation states.
-10. Contextual AI/Agent UI only when classification requires it, preferably as a global or module-level right-side collapsible assistant, detail-panel assistant, or inline AI action rather than a standalone primary menu.
-11. Working JavaScript for navigation, drawers, modals, state updates, role/theme simulation, contextual AI assistant behavior, and operation feedback. Generated HTML must not be a static page with inert buttons.
-12. A basic interaction smoke-test note in the guide listing which controls were checked.
-13. Sample data aligned to scenarios.
-
-## Prototype guide
-
-Write for non-technical reviewers:
-
-- What this prototype is meant to validate.
-- What source material it used and whether that source is confirmed.
-- What is included and excluded.
-- How to walk through the main scenario.
-- Which interactions are clickable.
-- Which content is sample data.
-- What users must confirm before PRD or development.
-
-## Prototype confirmation checklist
-
-Use this format:
-
-| Item | Confirmation question | Owner | Status | Impact if not confirmed |
-|---|---|---|---|---|
-| Source | Is the input document or requirement approved as prototype basis? | Product/business | Pending | Prototype may validate the wrong scope |
-| Page structure | Are these the right pages and navigation? | Product/business | Pending | PRD page scope may be wrong |
-| Main flow | Does the MVP main path match real work? | Business user | Pending | Functional requirements may be wrong |
-| Data fields | Are key fields sufficient and correctly named? | Product/tech | Pending | Data model and API may change |
-| Permissions | Are role views and restricted actions correct? | Business/admin | Pending | Security model may change |
-| AI/Agent | Is AI/Agent really in scope? | Product/tech | Pending | PRD AI sections may be added or removed |
-
-## Handoff
-
-For PRD work, pass forward:
-
-- Source document and confirmation status.
-- Confirmed prototype artifact or prototype guide.
-- Prototype confirmation checklist.
-- Remaining open questions.
-
-For development specification work, pass forward:
-
-- Confirmed PRD when available.
-- Confirmed prototype artifact, Figma-ready specification, or interaction guide.
-- UI state, permission, and exception notes.
-- Remaining interaction questions that may block implementation.
-
-If the prototype is not confirmed, downstream PRD or development documents may still be drafted but must be marked as based on unconfirmed prototype assumptions.
-
-## Self-check
-
-- [ ] `name` frontmatter matches the folder name: `interactive-prototyping`.
-- [ ] Prototype validates workflow, not just visual layout.
-- [ ] MVP path is clickable or clearly represented in the selected prototype format.
-- [ ] Source type and confirmation status are explicit.
-- [ ] It does not add AI UI unless AI classification supports it.
-- [ ] AI/Agent UI is placed in the relevant business workflow as a contextual assistant or inline action unless AI/Agent is the primary product surface.
-- [ ] Primary operation buttons have corresponding forms, detail surfaces, confirmation states, permission states, and success/error feedback where needed.
-- [ ] HTML prototype scripts have been syntax-checked and representative buttons have been smoke-tested; primary buttons are not inert static controls.
-- [ ] Prototype guide is understandable by non-technical stakeholders.
-- [ ] Confirmation checklist states what must be reviewed before PRD or development.
-- [ ] Output files are placed in the requested folder or `Prototype/` without overwriting.
-- [ ] If Figma was requested, the output either uses available Figma tooling or explicitly provides a Figma-ready specification fallback.
-
+- [ ] 来源、确认状态、目标终端、档位、格式、假设和风险明确。
+- [ ] 已根据输入判断是否适合流程化操作链，并记录适用或不适用的理由。
+- [ ] 适用时，关键阶段具备入口、角色、前置条件、主要操作、输出、交接、异常和完成信号；不适用时未强行线性化。
+- [ ] 提问包含选项、推荐、默认值和影响，且没有重复询问。
+- [ ] 只生成当前档位和用户目标需要的产物，没有强制串联其他 Skill。
+- [ ] 关键 PAGE/FLOW/CMP/INT/STATE/OQ 标识和追踪关系与当前复杂度相称。
+- [ ] 核心任务和重要异常可操作或被完整表达，主要操作没有惰性控件。
+- [ ] 适用的操作链已从入口走到完成信号，未出现断点、越级或上下文丢失。
+- [ ] L3 已按目标终端通过高保真质量门槛；未擅自增加终端范围。
+- [ ] HTML 已执行自动校验，非 HTML 已执行同等人工检查。
+- [ ] 前端样式、AI 范围、能力边界、交付物和覆盖规则不存在冲突。
+- [ ] 交互交接、开放问题、确认清单、版本差异和 PRD 就绪状态已按复杂度内嵌或分文件。

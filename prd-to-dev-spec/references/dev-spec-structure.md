@@ -1,16 +1,16 @@
 # Development Specification Structure
 
-Use this reference to transform PRD scope into implementable technical documentation.
+Use this reference to transform the requirements specification, confirmed prototype, and PRD into implementable technical documentation.
 
 ## Source Priority
 
-Use sources in this order:
+Use sources by authority, not by convenience:
 
-1. Baselined PRD
-2. Requirement analysis document
-3. Reviewer comments or change notes
-4. Existing system constraints provided by the user
-5. Explicit assumptions, marked as assumptions
+1. Baselined requirements specification for business intent, rules, NFRs, and acceptance intent.
+2. Confirmed prototype and interaction handoff for pages, flows, and interface states.
+3. Baselined PRD for release scope, priority, and consolidated product decisions.
+4. Approved change records, then existing system constraints.
+5. Explicit assumptions only for authorized bounded shortcuts.
 
 Do not invent implementation details that change product scope. If a technical choice affects scope, list it under open questions.
 
@@ -71,10 +71,10 @@ When the PRD leaves room for implementation choice, add:
 
 ## Traceability
 
-Every implementation unit should connect back to PRD:
+Every implementation unit should connect back through all product baselines:
 
 ```text
-FA -> FR -> AC -> Module -> Function/API/Data -> TC -> Task
+FR/BR/NFR/AC -> PAGE/FLOW/INT/STATE -> PRD version/scope -> Module -> Function/API/Data -> TC -> Task
 ```
 
 ## Database Script Handoff

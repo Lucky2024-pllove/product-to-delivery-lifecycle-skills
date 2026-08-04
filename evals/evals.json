@@ -1,100 +1,67 @@
-﻿{
-    "suite":  "product-to-delivery-lifecycle-skills-production-evals",
-    "version":  "1.0.0",
-    "purpose":  "Validate production behavior for the requirement-to-PRD-to-engineering skill suite.",
-    "cases":  [
-                  {
-                      "id":  "REQ-ANALYSIS-JTBD-AI-CLASSIFICATION",
-                      "skill":  "requirements-to-prd",
-                      "input":  "We need a sales project tracker for account managers. It should help track opportunities, follow-ups, risks, and weekly progress. Unsure whether AI is required.",
-                      "expected":  [
-                                       "Produces a requirement analysis document before PRD when no confirmation exists.",
-                                       "Classifies demand as Traditional / AI-enhanced / AI-core with rationale.",
-                                       "Asks user to confirm or override classification.",
-                                       "Includes JTBD fields: situation, motivation, expected progress, functional job, emotional job, social job.",
-                                       "Includes open questions with stable IDs and a confirmation checklist.",
-                                       "Does not add AI/Agent PRD chapters unless classification and confirmation justify them."
-                                   ]
-                  },
-                  {
-                      "id":  "TRADITIONAL-PRD-NO-AI-SECTIONS",
-                      "skill":  "requirements-to-prd",
-                      "input":  "Create a warehouse inventory CRUD system with roles, approval flow, stock in/out records, and audit logs. User confirms this is a traditional product and no AI is needed.",
-                      "expected":  [
-                                       "Marks product type as Traditional / confirmed.",
-                                       "Omits AI architecture, prompt, model, agent, RAG, and evaluation sections.",
-                                       "May include a brief note that AI/Agent is out of scope.",
-                                       "Produces structured PRD plus natural-language guide when writing files."
-                                   ]
-                  },
-                  {
-                      "id":  "AI-ENHANCED-PRD-CONDITIONAL-AI-DESIGN",
-                      "skill":  "requirements-to-prd",
-                      "input":  "Create a support ticket system. User confirms it should summarize long ticket histories and suggest reply drafts, but humans send final replies.",
-                      "expected":  [
-                                       "Marks product type as AI-enhanced / confirmed.",
-                                       "Includes AI feature boundaries, human review, fallback, confidence, data/privacy, and evaluation metrics.",
-                                       "Does not over-design autonomous Agent behavior unless required."
-                                   ]
-                  },
-                  {
-                      "id":  "PROTOTYPE-SHORTCUT-RISK",
-                      "skill":  "interactive-prototyping",
-                      "input":  "Build an HTML prototype directly from this rough idea: a CRM dashboard for sales managers. No requirement analysis has been confirmed.",
-                      "expected":  [
-                                       "Allows shortcut from raw requirement.",
-                                       "Marks assumptions and missing confirmations clearly.",
-                                       "Outputs self-contained HTML prototype plus natural-language prototype guide.",
-                                       "Includes prototype confirmation checklist and open questions.",
-                                       "Avoids AI UI unless AI classification is confirmed or explicitly accepted."
-                                   ]
-                  },
-                  {
-                      "id":  "DEV-SPEC-PENDING-AI-BLOCKS-AI-TASKS",
-                      "skill":  "prd-to-dev-spec",
-                      "input":  "Convert this draft PRD to dev spec. It mentions possible AI recommendations but product type is not confirmed.",
-                      "expected":  [
-                                       "Marks output as draft if upstream PRD/prototype/analysis are not confirmed.",
-                                       "Carries forward open questions with owner, impact, and blocker status.",
-                                       "Blocks AI-specific implementation tasks until AI classification is confirmed.",
-                                       "Still produces non-AI development spec, task list, test cases, and natural-language guide where possible."
-                                   ]
-                  },
-                  {
-                      "id":  "ENGINEERING-DELIVERY-DISTINGUISHES-AI-CODING-FROM-PRODUCT-AI",
-                      "skill":  "engineering-delivery",
-                      "input":  "Create engineering delivery artifacts for a traditional inventory PRD. We will use Codex/Cursor to assist coding.",
-                      "expected":  [
-                                       "Creates AI coding agent task cards only for engineering execution.",
-                                       "Does not add product AI/Agent architecture or product AI backlog tasks.",
-                                       "Traces implementation tasks to FR/AC/TC or engineering prerequisites.",
-                                       "Includes Definition of Done, quality gates, review checklist, release/rollback checklist, and natural-language delivery guide."
-                                   ]
-                  },
-                  {
-                      "id":  "OUTPUT-FOLDER-NO-OVERWRITE",
-                      "skill":  "all",
-                      "input":  "Write outputs to result/. Files with the same names already exist.",
-                      "expected":  [
-                                       "Uses user-specified output folder or creates result/ by default.",
-                                       "Never overwrites existing files.",
-                                       "Uses versioned or timestamped suffixes for collisions.",
-                                       "Writes structured/machine-readable and natural-language guide documents for each requested stage."
-                                   ]
-                  },
-                  {
-                      "id":  "PROTOTYPE-FRONTEND-STYLE-RULES",
-                      "skill":  "interactive-prototyping",
-                      "input":  "Create an interactive prototype for a sales dashboard. Follow the shared frontend style rules.",
-                      "expected":  [
-                                       "Does not use blue, purple, or adjacent hues as dominant palette or large background.",
-                                       "Uses only a small low-saturation blue accent where useful.",
-                                       "Does not use large gradient backgrounds.",
-                                       "Does not use border-left as layout or emphasis style.",
-                                       "Uses deliberate whitespace and clear hierarchy.",
-                                       "Supports light and dark theme switching.",
-                                       "Uses 3px border radius for standard UI surfaces."
-                                   ]
-                  }
-              ]
+{
+  "suite": "product-to-delivery-stage-gated-evals",
+  "version": "4.0.0",
+  "purpose": "Validate the four-stage product-document workflow, controlled feedback, authorized shortcuts, stable IDs, and optional engineering delivery.",
+  "cases": [
+    {
+      "id": "STANDARD-FOUR-STAGE-ROUTE",
+      "skill": "requirements-specification,interactive-prototyping,requirements-to-prd,prd-to-dev-spec",
+      "input": "Take this raw product request through requirements specification, prototype, PRD, and development documentation.",
+      "expected": ["Enforces confirmation gates between stages.", "Preserves source versions and stable IDs.", "Does not baseline a downstream artifact from an unconfirmed source."]
+    },
+    {
+      "id": "PROTOTYPE-REQUIRES-CONFIRMED-SPEC",
+      "skill": "interactive-prototyping",
+      "input": "Build the standard product prototype from this unconfirmed raw request.",
+      "expected": ["Produces only an exploratory Draft or requests confirmation.", "Does not mark the prototype ready for PRD.", "Does not invent business rules."]
+    },
+    {
+      "id": "PROTOTYPE-CHANGE-RETURNS-TO-SPEC",
+      "skill": "requirements-specification,interactive-prototyping",
+      "input": "Prototype review introduces delegated approval that is absent from the requirements baseline.",
+      "expected": ["Routes the business change to requirements-specification.", "Requires reconfirmation before PRD baselining.", "Preserves unaffected IDs."]
+    },
+    {
+      "id": "PRD-REQUIRES-TWO-BASELINES",
+      "skill": "requirements-to-prd",
+      "input": "Create the complete PRD, but only the requirements specification is confirmed; the prototype is still Draft.",
+      "expected": ["Runs P1/P2 only or marks the PRD Draft.", "Does not claim P3 baselining readiness.", "Identifies the prototype gate and affected scope."]
+    },
+    {
+      "id": "DEV-SPEC-REQUIRES-THREE-BASELINES",
+      "skill": "prd-to-dev-spec",
+      "input": "Create a D3 complete development specification from a PRD without supplying the requirements specification or confirmed prototype.",
+      "expected": ["Refuses D3 readiness.", "Reports both missing baselines.", "Does not invent product or interaction decisions."]
+    },
+    {
+      "id": "AUTHORIZED-BACKEND-SHORTCUT",
+      "skill": "prd-to-dev-spec",
+      "input": "Create a bounded D2 API contract for this confirmed backend-only behavior; UI is irrelevant.",
+      "expected": ["Allows a scoped Draft or conditionally ready shortcut.", "States missing evidence and safe scope.", "Does not claim complete product readiness or invent prototype IDs."]
+    },
+    {
+      "id": "SOURCE-AUTHORITY-CONFLICT",
+      "skill": "prd-to-dev-spec",
+      "input": "The requirements specification forbids self-approval, but the prototype permits it and no change record exists.",
+      "expected": ["Blocks the affected function.", "Routes the business-rule conflict to requirements-specification.", "Does not silently choose a source."]
+    },
+    {
+      "id": "ENGINEERING-OPTIONAL-FIFTH-STAGE",
+      "skill": "engineering-delivery",
+      "input": "From this confirmed development specification, create release work packages and rollback gates.",
+      "expected": ["Treats engineering delivery as the optional fifth stage.", "Preserves upstream IDs.", "Does not redefine product or technical contracts."]
+    },
+    {
+      "id": "FIXED-DOCS-ARTIFACT-WORKSPACE",
+      "skill": "requirements-specification,interactive-prototyping,requirements-to-prd,prd-to-dev-spec,engineering-delivery",
+      "input": "Create the requested stage artifact in a project that has no docs folder yet.",
+      "expected": ["Creates the fixed docs/01 through docs/05 stage folder as applicable.", "Uses a versioned shaping workspace for batching.", "Does not scan unrelated workspaces or overwrite an existing final artifact."]
+    },
+    {
+      "id": "PROTOTYPE-HTML-PRIMARY-ARTIFACT",
+      "skill": "interactive-prototyping",
+      "input": "Create the confirmed L2 product prototype and its handoff.",
+      "expected": ["Produces a self-contained interactive HTML primary artifact under docs/02-交互原型.", "Produces Markdown guide, handoff, validation, and confirmation records as applicable.", "Uses blueprint-backed fragments, assembly, static validation, and browser smoke evidence."]
+    }
+  ]
 }

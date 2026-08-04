@@ -2,10 +2,12 @@
 
 本目录仅用于维护者回归验证，不作为日常生成上下文。正常使用 [../SKILL.md](../SKILL.md) 时，不应读取本目录，除非用户明确要求检查 demo 或做回归。
 
-固定输入用于验证技能能否产出：
+固定输入用于验证 E2/E3 且采用 AI 编码的特定场景能否产出：
 
-- **人排期三件套**：开发分工计划、todolist、工程交付检查清单  
-- **AI 编码四件套**：上述三件套 + **AI-Agent 任务卡**（本 demo 默认按 AI 编码场景回归）
+- 实施计划、todolist 与工程交付检查清单
+- 本场景需要的 **AI-Agent 任务卡**
+
+这些文件是本 demo 的金样范围，不是所有 E1/E2/E3 请求的固定套装。
 
 ## 文件
 
@@ -18,7 +20,7 @@
 | [expected-ai-agent-task-cards.md](expected-ai-agent-task-cards.md) | **AI-Agent 任务卡金样**（AIC-001/002） |
 | [TEST-RUN.md](TEST-RUN.md) | 回归记录 |
 
-上游开发三件套金样见 [`prd-to-dev-spec/demo/`](../../prd-to-dev-spec/demo/)。
+可选开发规格证据见 [`prd-to-dev-spec/demo/`](../../prd-to-dev-spec/demo/)。
 
 ## 如何通过自检
 
@@ -26,7 +28,7 @@
 
 - [ ] 源文档版本与批准状态明确
 - [ ] 任务可追溯至 FR/AC/TC
-- [ ] RACI 与 owner 清晰；分工计划含优先级、估时、完成标准
+- [ ] Owner/Reviewer 清晰；仅在多团队或高复杂度场景使用 RACI；分工计划含优先级、估时、完成标准
 - [ ] DoD/门禁含可执行标准或标为人工门禁
 - [ ] **AI 编码时**：存在任务卡文件；实现类 todolist 项链接 `AIC-xxx`
 - [ ] 数据库工作仅为脚本草案且标注人工执行
@@ -34,10 +36,10 @@
 ## 与仓库关系
 
 - 本技能根目录为 `engineering-delivery/`。
-- 上游：`prd-to-dev-spec`；更上游：`requirements-to-prd`。
+- 可选证据来源：`prd-to-dev-spec` 与 `requirements-to-prd`；明确工程目标也可直接使用本技能。
 - 见 [../SECURITY.md](../SECURITY.md) 勿提交连接串与密钥。
 
 
-## Production package regression
+## 档位回归
 
-- [ ] Demo or test run verifies the stage package includes the natural-language guide, open-question list, and confirmation checklist required by `references/production-pipeline-rules.md`.
+- [ ] E1/E2/E3 只生成当前治理和交付目标需要的材料，不强制固定“三件套”或“四件套”。

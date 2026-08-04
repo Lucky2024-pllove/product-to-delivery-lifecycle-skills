@@ -1,4 +1,4 @@
 interface:
-  display_name: "Requirements to Product Docs"
-  short_description: "Requirement analysis and PRD drafts"
-  default_prompt: "Use $requirements-to-prd to turn my raw product requirement into a requirement analysis document and a PRD."
+  display_name: "Requirements + Prototype to PRD"
+  short_description: "Synthesize confirmed requirements and prototype into a PRD"
+  default_prompt: "Use $requirements-to-prd to synthesize this confirmed requirements specification and prototype into a traceable PRD."

@@ -1,6 +1,6 @@
 # Test Case Design
 
-Use this reference to derive test cases from PRD acceptance criteria and development logic.
+Use this reference to derive test cases from requirements-specification acceptance criteria, confirmed interaction states, PRD release scope, and development logic.
 
 ## Derivation Chain
 
